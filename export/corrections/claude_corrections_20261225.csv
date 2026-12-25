@@ -1,0 +1,11 @@
+uid,ref,n,form,by,form_fix,lemma_fix,upos_fix,feats_fix,members_fix,member_lemmas_fix,note
+570,1.26b,7,aprītiṣu,Claude,,aprīti,NOUN,Case=Loc|Gender=Fem|Number=Plur,-,-,"one word (MW aprīti, dislike); the automatic division ap+rīti+ṣu cannot rebuild the letters"
+2340,2.30b,1,sammānitā,Claude,,sammānita,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,participle of sam-√mān (MW sammānita); not a compound sam+mānitā
+4480,4.14a,2,sammatā,Claude,sammatāḥ,sammata,ADJ,Case=Nom|Gender=Masc|Number=Plur,-,-,agrees with te (masc. nom. pl.); -āḥ before j- prints -ā; not a compound sam+matā
+6470,5.61b,1,uccaiḥśravasasaṃjñam,Claude,,,ADJ,Case=Acc|Gender=Neut|Number=Sing,uccaiḥśravasa+saṃjñam,uccaiḥśravas+saṃjñā,"'named Uccaiḥśravas'; member written as printed (saṃjñam, not sañjñam)"
+10580,11.4c,1,sammohitam,Claude,,sammohita,ADJ,Case=Nom|Gender=Neut|Number=Sing,-,-,agrees with samastam etat; participle of sam-√muh (MW sammohita)
+12650,13.9a,2,yatāhārau,Claude,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,,,"nominative dual, as nirāhārau and samāhitau beside it"
+12650,13.9a,3,tanmanaskau,Claude,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,tat+manaskau,tad+manaska,"tad-manaska, 'their minds on her'; the division tat+manas+kau cannot rebuild the letters"
+4170,4.6b,2,jñāyase,Claude,,jñā,VERB,Tense=Pres|Mood=Ind|Person=2|Number=Sing,-,-,"passive of √jñā, 'you are known'; not a compound jña+āyase"
+4170,4.6b,5,apārā,Claude,,apāra,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,"a-pāra, 'boundless' (MW apāra); not ap+ārā"
+5920,5.36b,5,namasyate,Claude,,namasya,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,-,-,"denominative namasya-, 'is bowed to'; not namas+yate"

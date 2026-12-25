@@ -1,0 +1,12 @@
+{
+ "app": 5,
+ "words": 2,
+ "dict": 2,
+ "eds": 1,
+ "changes": 1,
+ "senses": 1,
+ "index": 2,
+ "alltext": 2,
+ "date": "25 December 2026",
+ "note": "Version numbers of the Devi Mahatmya page's data files (dm-…). Bump a number when its file changes so browsers fetch the new file; build_dm_app.sh writes them into the program. changes and senses files do not exist yet: the program carries on without them. app v1 (live since 25 Dec 2026) is the start page made in the Ramayana thread. app v2 (25 Dec 2026): the established text, word tools, Pargiter. app v3 (25 Dec 2026): same, with a corrected header line and the 'Checked by hand' note for corrected words. app v4 (25 Dec 2026): front page 'About this text' reworded (cross-checking the editions; numbering by grammar). app v5 + data v2 (25 Dec 2026): roman spacing as printed / words divided; long-metre seams set as in the established text, seam words grey; every line tested by the rules of sandhi; 10 analyses corrected by the project; Documentation rewritten as a process page."
+}

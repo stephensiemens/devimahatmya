@@ -1,0 +1,4 @@
+.reader/
+out/
+__pycache__/
+*.pyc

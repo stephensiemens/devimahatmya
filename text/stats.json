@@ -1,0 +1,49 @@
+{
+ "proof": {
+  "ok": 1247,
+  "fail": 0,
+  "seam": 36
+ },
+ "how": {
+  "lexicon": 4099,
+  "compound division": 881,
+  "lexicon (ambiguous)": 1304,
+  "Heritage engine (compound)": 133,
+  "site rule (indeclinable)": 384,
+  "Heritage engine": 128,
+  "unresolved": 107,
+  "corrected by the project": 10,
+  "seam (word across two half-lines; not analysed)": 36
+ },
+ "corrected": 10,
+ "checked": 0,
+ "seams": 18,
+ "seam_words": 36,
+ "rules": 384,
+ "review_rows": 7082,
+ "lines": 1283,
+ "words": 8570,
+ "compounds": 1028,
+ "lemmas": 2166,
+ "mw": 2801,
+ "grey": {
+  "": 8412,
+  "u": 158
+ },
+ "notes": 387,
+ "eds_rows": 1318,
+ "pargiter": 101,
+ "status": {
+  "lexicon": 4196,
+  "compound-parse": 897,
+  "lexicon-ambiguous": 1599,
+  "heritage-compound": 138,
+  "heritage": 129,
+  "review": 123
+ },
+ "gloss_src": {
+  "f": 1774,
+  "d": 155,
+  "p": 237
+ }
+}
