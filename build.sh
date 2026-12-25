@@ -1,5 +1,5 @@
 #!/bin/bash
-# Devī Māhātmya page: build the program, or the data, with the shared reader pinned in reader.json.
+# Devī Māhātmya page: build the program, or the data, with the shared reader pinned (by commit) in reader.json.
 #   ./build.sh app N                              → out/dm-app-vN.txt   (text/ + the reader)
 #   ./build.sh data V PT7 PADA_CSV VOCAB_SQLITE   → out/dm-*-vV.txt     (export/export_dm.py with export/corrections/*)
 # READER_DIR=<path> uses a local checkout of sanskrit-reader instead of the pinned tag (for working on the reader).
@@ -8,9 +8,10 @@ set -e
 cd "$(dirname "$0")"
 if [ -z "$READER_DIR" ]; then
   REPO=$(python3 -c "import json; print(json.load(open('reader.json'))['repo'])")
-  TAG=$(python3 -c "import json; print(json.load(open('reader.json'))['tag'])")
-  if [ ! -f .reader/.tag ] || [ "$(cat .reader/.tag)" != "$TAG" ]; then
-    rm -rf .reader && git clone -q --depth 1 --branch "$TAG" "https://github.com/$REPO" .reader && echo "$TAG" > .reader/.tag
+  COMMIT=$(python3 -c "import json; print(json.load(open('reader.json'))['commit'])")
+  if [ ! -f .reader/.commit ] || [ "$(cat .reader/.commit)" != "$COMMIT" ]; then
+    rm -rf .reader && git init -q .reader && git -C .reader fetch -q --depth 1 "https://github.com/$REPO" "$COMMIT" \
+      && git -C .reader checkout -q FETCH_HEAD && echo "$COMMIT" > .reader/.commit
   fi
   READER_DIR=.reader
 fi

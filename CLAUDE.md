@@ -21,6 +21,6 @@
 - Never run `build_alignment_v3.py`.
 - Nothing on the Mac is deleted: superseded files move to `_superseded_<date>/` or `_to_delete/`.
 
-**The shared reader** (`stephensiemens/sanskrit-reader`) is pinned in `reader.json`. Change it there, under its own rules, then move the pin.
+**The shared reader** (`stephensiemens/sanskrit-reader`) is pinned by commit in `reader.json`. Change it there, under its own rules, then move the pin.
 
 **Git.** Commit and push only when Stephen asks for the work. Later changes go on a branch and are merged when he agrees.
