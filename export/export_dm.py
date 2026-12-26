@@ -9,9 +9,11 @@ usage: [CORR=sheet1,sheet2] [READER_DIR=…] python3 export_dm.py PT7_ROOT PADA_
 Writes, in the Rāmāyaṇa page's formats (one English header line, then JSON):
   dm-book1-vN.txt       lines, words (with grammar), dictionary forms, notes per line, Pargiter's translation
   dm-book1-dict-vN.txt  the Monier-Williams entries the words use
-  dm-book1-eds-vN.txt   every line of the seven editions (and the lines only some of them print), the Mitra OCR check
+  dm-book1-eds-vN.txt   (only with EDS=1, never published) every line of the seven editions, the Mitra OCR check
   dm-index-vN.txt       every dictionary form, its count and first place
   dm-alltext-vN.txt     the text in IAST, for searching
+Also read: the corrections sheets named in CORR (export/corrections/), and export/senses_chosen.csv (the sense of a word
+in this text, where its first Monier-Williams sense does not fit). This exporter makes data v5 on; v2 is export/v2/.
 """
 import sys, os, re, json, csv, sqlite3, difflib, unicodedata, collections
 import pandas as pd
@@ -122,7 +124,7 @@ def mw_entries(slp):
     ids = [r[0] for r in db.execute('select k.entry_id from mw_key k join mw_entry e on e.entry_id = k.entry_id where k.key = ? order by e.ord', (slp,))]
     if not ids:
         ids = [r[0] for r in db.execute('select entry_id from mw_entry where k1_slp1 = ? order by ord', (slp,))]
-    MWC[slp] = ids[:3]
+    MWC[slp] = ids[:6]
     return MWC[slp]
 
 
@@ -222,11 +224,42 @@ cpd_n = 0
 def lemma_id(lem, upos, gloss_dcs='', slp=''):
     key = (lem, upos)
     if key not in lem_idx:
-        es = mw_entries(slp or MWK.get(lem, '') or to_slp(lem))
+        k_ = slp or MWK.get(lem, '') or to_slp(lem)
+        es = mw_entries(k_)
+        if not es and k_:
+            # Monier-Williams writes a final t as d (kvacid, kiṃcid) and a nasal before a consonant as anusvāra (26 Dec 2026)
+            # and a causative stem (upaśobhay, vimohay) has its root under the simple verb (upaśubh, vimuh)
+            cau = re.sub(r'ay$', '', k_) if k_.endswith('ay') and len(k_) > 4 else ''
+            cau2 = re.sub(r'o(?=[^aAiIuUfFeEoO]+$)', 'u', re.sub(r'e(?=[^aAiIuUfFeEoO]+$)', 'i', re.sub(r'Ar(?=[^aAiIuUfFeEoO]*$)', 'f', cau))) if cau else ''
+            for k2 in dict.fromkeys([k_[:-1] + 'd' if k_.endswith('t') else '', re.sub(r'[YNRn](?=[kKgGcCjJwWqQtTdDpPbB])', 'M', k_), cau, cau2,
+                                     re.sub(r'A(?=[^aAiIuUfFeEoO]+$)', 'a', cau) if cau else '']):
+                if k2 and k2 != k_ and mw_entries(k2): es = mw_entries(k2); break
         gl, src = '', 'p'
         if es:
-            rec = mw_record(es[0])
-            if rec and rec[2]: gl, src = rec[2], 'f'
+            # Of the entries under the headword, the first whose part of speech fits the word goes first, and its first sense is
+            # the short meaning (26 Dec 2026): ca the conjunction, not the letter ca; tu the particle, not the verb tu; a verb's
+            # root entry, not a noun of the same spelling. An entry that is only a cross-reference ("&c. See saṃ-√ sṛ") is passed over.
+            best, bs = None, -999
+            for i_, e_ in enumerate(es):
+                rec = mw_record(e_)
+                if not rec or not rec[2]: continue
+                pg, g_ = rec[1], rec[2]
+                sc = -i_
+                if not pg and re.search(r'letter of the alphabet|the dental nasal|sibilants|guttural letter', g_): sc -= 50
+                nominal = bool(re.search(r'\b(m|f|n|mfn)\.|mf\(', pg))
+                if upos in ('ADV', 'PART', 'CONJ', 'SCONJ', 'ADP', 'INTJ'):
+                    sc += 10 if 'ind' in pg else 0
+                elif upos == 'VERB':
+                    sc += 10 if g_.startswith('to ') else (-5 if 'ind' in pg else 0)
+                elif upos == 'PRON' and 'pron' in rec[3][:120]:
+                    sc += 12
+                elif upos in ('NOUN', 'ADJ', 'PRON', 'NUM', 'PROPN'):
+                    sc += 10 if nominal else (-10 if (not pg and g_.startswith('to ')) else 0)
+                if sc > bs: best, bs = e_, sc
+            if best is not None:
+                gl, src = mw_record(best)[2], 'f'
+                es = [best] + [x for x in es if x != best]
+            es = es[:3]
         if not gl:
             g = dcs_gloss(gloss_dcs or DCSM.get(lem, ''))
             if g: gl, src = g, 'd'
@@ -267,12 +300,53 @@ def site_rule(r):
 CORR = {}
 for corr_path in [x for x in os.environ.get('CORR', '').split(',') if x.strip()]:
     for c in csv.DictReader(open(corr_path.strip(), encoding='utf-8-sig')):
-        fx = {k: (c.get(k + '_fix') or '').strip() for k in ('form', 'lemma', 'upos', 'feats', 'members', 'member_lemmas')}
+        fx = {k: (c.get(k + '_fix') or '').strip() for k in ('form', 'lemma', 'upos', 'feats', 'members', 'member_lemmas', 'chunk')}
         ok = (c.get('ok') or '').strip().lower() in ('x', 'y', 'yes', 'ok', '1')
         if ok or any(fx.values()) or (c.get('note') or '').strip():
             CORR[(c['uid'].strip(), int(c['n']))] = (nfc(c['form'].strip()), ok, fx, (c.get('note') or '').strip(),
                                                      (c.get('by') or '').strip())
 corr_used, corr_miss, review, word_un = 0, [], [], []
+
+# Corrections that change how the printed letters are divided into words (26 Dec 2026). `n` always counts the words of a
+# line as the automatic analysis gave them.
+#   split: form_fix holds several forms separated by spaces, and chunk_fix the printed letters of each, separated by |
+#          (tasyāgrataḥ → "tasya agrataḥ", chunks "tasyā|grataḥ"); lemma_fix, upos_fix, feats_fix, members_fix and
+#          member_lemmas_fix then hold one value per form, separated by spaces ("-" for none).
+#   join:  form_fix "+" adds the word's printed letters to the word before it and removes it (dā + pyāyate → āpyāyate);
+#          the word before carries the correction of the whole.
+#   drop:  form_fix "-" removes a word whose printed letters belong to the line before (the carried "ṣv" of a seam).
+# A compound that runs on across two quarter-lines has members_fix ending in "+" on the first line and beginning with "+"
+# on the second: its parts on both lines make one compound.
+P['_n'] = P.groupby('uid', sort=False).cumcount() + 1
+_rows, SEAM_B_DROPPED = [], set()
+for _, r in P.iterrows():
+    cc = CORR.get((r['uid'], int(r['_n'])))
+    if cc and cc[0] != nfc(r['pausa']): cc = None
+    fx = cc[2] if cc else {}
+    if fx.get('form') == '+':
+        prev = _rows[-1]; assert prev['uid'] == r['uid'], ('join across lines', r['uid'], r['pausa'])
+        prev['chunk'] = prev['chunk'] + r['chunk']; corr_used += 1; continue
+    if fx.get('form') == '-':
+        if int(r['_n']) == 1: SEAM_B_DROPPED.add(r['uid'])
+        corr_used += 1; continue
+    if fx.get('form') and ' ' in fx['form']:
+        forms = fx['form'].split(' '); chunks = fx['chunk'].split('|')
+        assert len(chunks) == len(forms) and ''.join(chunks) == r['chunk'], ('split', r['uid'], r['chunk'], chunks)
+        col = {k: (fx[k].split(' ') if fx[k] else [''] * len(forms)) for k in ('lemma', 'upos', 'feats', 'members', 'member_lemmas')}
+        for k in col: assert len(col[k]) == len(forms), ('split column', k, r['uid'], fx[k])
+        for j, f in enumerate(forms):
+            r2 = r.copy(); r2['chunk'] = chunks[j]; r2['pausa'] = f; r2['_split'] = cc[4] or 'project'
+            for k in col:
+                v = col[k][j]; r2[k] = '' if v == '-' else v
+            r2['class'] = 'compound' if '+' in r2['members'] else 'word'
+            r2['mw_key'] = ''; r2['meaning_dcs'] = ''; r2['alt_analysis'] = ''; r2['status'] = 'fixed'
+            _rows.append(r2)
+        corr_used += 1; continue
+    r2 = r.copy(); r2['_split'] = ''
+    if fx.get('chunk'): r2['chunk'] = fx['chunk']
+    _rows.append(r2)
+P = pd.DataFrame(_rows).reset_index(drop=True)
+cpd_open = None       # a compound running on into the next quarter-line: (cpd_n, parts so far)
 STATUS_NOTE = {'lexicon': '', 'lexicon-ambiguous': '', 'heritage': 'heritage', 'heritage-compound': 'heritage', 'compound-parse': 'cpd', 'review': 'review', 'checked': 'checked', 'fixed': 'fixed'}
 for uid, g in P.groupby('uid', sort=False):
     if uid not in li_of: problems.append(('no line', uid)); continue
@@ -290,7 +364,11 @@ for uid, g in P.groupby('uid', sort=False):
             spans.append((pos, pos + len(sl))); pos += len(sl)
         else:
             j = iline.find(sl, pos)
-            if j < 0: problems.append(('slice', uid, sl, iline)); spans.append((pos, pos)); continue
+            if j < 0:
+                # two words joined by a correction may stand apart in the printed spacing (asmad gataṃ)
+                m_ = re.compile(' ?'.join(map(re.escape, sl))).search(iline, pos)
+                if not m_: problems.append(('slice', uid, sl, iline)); spans.append((pos, pos)); continue
+                spans.append((m_.start(), m_.end())); pos = m_.end(); continue
             spans.append((j, j + len(sl))); pos = j + len(sl)
     # IAST letters ↔ Devanagari characters
     ib, db_ = bare_iast_pos(iline), dev_letters(dline)
@@ -317,16 +395,17 @@ for uid, g in P.groupby('uid', sort=False):
     for n, ((_, r), (s, e)) in enumerate(zip(rows, spans)):
         ds, de = dspan(s, e)
         r0, cnote = r, ''
-        cc = CORR.get((uid, n + 1))
+        cc = None if r['_split'] else CORR.get((uid, int(r['_n'])))
+        if cc and cc[2]['form'] in ('+', '-'): cc = None
         if cc and cc[0] != nfc(r['pausa']):
             corr_miss.append((uid, n + 1, cc[0], r['pausa'])); cc = None
         if cc:
             r = r.copy(); fx = cc[2]; cnote = cc[3]
             for k in ('lemma', 'upos', 'feats', 'members', 'member_lemmas'):
                 if fx[k]: r[k] = '' if fx[k] == '-' else fx[k]
-            if fx['form']: r['pausa'] = fx['form']
+            if fx['form'] and ' ' not in fx['form']: r['pausa'] = fx['form']
             if fx['lemma']: r['mw_key'] = ''; r['meaning_dcs'] = ''
-            if fx['members']: r['class'] = 'compound'
+            if fx['members']: r['class'] = 'compound' if '+' in r['members'] else 'word'
             if fx['lemma'] and not fx['members']: r['class'] = 'word' if r['class'] == 'compound' and '+' not in r['members'] else r['class']
             r['status'] = 'fixed' if cc[4].lower() in ('project', 'claude') else 'checked'; r['alt_analysis'] = ''
             corr_used += 1
@@ -336,26 +415,30 @@ for uid, g in P.groupby('uid', sort=False):
                                           ('Mood', 'mood'), ('Voice', 'voice'), ('VerbForm', 'verbform')) if k1 in F}
         st_ = r['status']
         chk = 'u' if (st_ == 'review' or r['class'] == 'unknown') and st_ not in ('checked', 'fixed') else ''
-        is_seam = (uid in SEAM_A and n == len(rows) - 1) or (uid in SEAM_B and n == 0)      # automatic compound divisions: said in the panel, not grey
+        is_seam = (uid in SEAM_A and n == len(rows) - 1) or (uid in SEAM_B and n == 0 and uid not in SEAM_B_DROPPED)      # automatic compound divisions: said in the panel, not grey
         alt = r['alt_analysis'] if st_ == 'lexicon-ambiguous' and len(r['alt_analysis']) < 160 else ''
         src = STATUS_NOTE.get(st_, '')
         if is_seam and st_ not in ('checked', 'fixed'):
             chk, src, alt = 'u', 'seam', ''
         if r['class'] == 'compound' and r['members'] and '+' in r['members']:
-            cpd_n += 1
-            mem, mlem = r['members'].split('+'), r['member_lemmas'].split('+')
+            runs_on, goes_on = r['members'].endswith('+'), r['members'].startswith('+')
+            mem, mlem = r['members'].strip('+').split('+'), r['member_lemmas'].strip('+').split('+')
             if len(mlem) != len(mem): mlem = mem
+            if goes_on and cpd_open: k0 = cpd_open[1]
+            else: cpd_n += 1; k0 = 0
+            cpd_open = (cpd_n, k0 + len(mem)) if runs_on else None
             for k, (mf, ml) in enumerate(zip(mem, mlem)):
-                last = k == len(mem) - 1
+                last = k == len(mem) - 1 and not runs_on
                 up = r['upos'] if last and r['upos'] else best_upos.get(ml, 'NOUN')
                 lx = lemma_id(ml, up, '', '')
                 gm = gram if last else {'case': 'Cpd'}
-                words.append([li, ds, de, mf, lx, gm, cpd_n, k + 1, 1 if last else 0, 0, '', -1, -1, 0, '', 1 if (same_token and last) else 0,
-                              chk, '', '', alt if last else '', src]); word_un.append((uid, n + 1))
+                words.append([li, ds, de, mf, lx, gm, cpd_n, k0 + k + 1, 1 if last else 0, 0, '', -1, -1, 0, '', 1 if (same_token and last) else 0,
+                              chk, '', '', alt if last else '', src]); word_un.append((uid, int(r0['_n'])))
                 wiast.append([s, e, 1 if (same_token and last) else 0])
                 freq[lx] += 1
                 if lemmas[lx][6] < 0: lemmas[lx][6] = li
         else:
+            cpd_open = None
             lem = r['lemma'] or r['pausa']
             up = r['upos'] or ('X' if chk == 'u' else '')
             sr = site_rule(r) if st_ not in ('checked', 'fixed') and not is_seam else None
@@ -363,8 +446,9 @@ for uid, g in P.groupby('uid', sort=False):
                 rule_log.append([r['uid'], r['dm7_ref'], r['pausa'], f"{lem} {up} {r['feats']}", f"{sr[0]} {sr[1]}"])
                 lem, up, gram, alt = sr[0], sr[1], {}, f"{r['lemma']} {r['upos']} {r['feats']}".strip()
                 src = 'rule'
-            lx = lemma_id(lem, up, r['meaning_dcs'], r['mw_key'])
-            words.append([li, ds, de, r['pausa'], lx, gram, 0, 0, 0, 0, '', -1, -1, 0, '', 1 if same_token else 0, chk, '', '', alt, src]); word_un.append((uid, n + 1))
+            # a word changed by a site rule takes its dictionary entry from its new dictionary form, not from the old analysis
+            lx = lemma_id(lem, up, '' if sr else r['meaning_dcs'], '' if sr else r['mw_key'])
+            words.append([li, ds, de, r['pausa'], lx, gram, 0, 0, 0, 0, '', -1, -1, 0, '', 1 if same_token else 0, chk, '', '', alt, src]); word_un.append((uid, int(r0['_n'])))
             wiast.append([s, e, 1 if same_token else 0])
             freq[lx] += 1
             if lemmas[lx][6] < 0: lemmas[lx][6] = li
@@ -374,18 +458,58 @@ for uid, g in P.groupby('uid', sort=False):
                'checked': 'checked by hand', 'fixed': 'corrected by the project'}.get(st_, st_)
         if is_seam and st_ not in ('checked', 'fixed'): how = 'seam (word across two half-lines; not analysed)'
         if w_last[20] == 'rule': how = 'site rule (indeclinable)'
-        review.append([uid, ref, n + 1, r0['pausa'], L_[0], L_[2], r['feats'] if w_last[20] != 'rule' else '',
+        review.append([uid, ref, int(r0['_n']), r0['pausa'], L_[0], L_[2], r['feats'] if w_last[20] != 'rule' else '',
                        r['members'] if r['class'] == 'compound' else '', r['member_lemmas'] if r['class'] == 'compound' else '',
                        L_[3][:90], how, 'yes' if chk == 'u' else '', w_last[19][:120],
                        'x' if cc and cc[1] else '', *(cc[2][k] if cc else '' for k in ('form', 'lemma', 'upos', 'feats', 'members', 'member_lemmas')), cnote,
                        cc[4] if cc else ''])
 for i, L in enumerate(lemmas): L[5] = freq[i]
 
+# ---------------------------------------------------------------- meanings chosen for this text (26 Dec 2026)
+# export/senses_chosen.csv names, for words whose first Monier-Williams sense does not fit this text (niśumbha 'killing',
+# raktabīja 'pomegranate tree', praharṣa), the sense that does: `gloss` is copied word for word from a Monier-Williams entry
+# under the word's headword (or under `key`, another headword: īśvarī under īśvara), and the script checks that the entry
+# contains it; that entry then opens first. A row with src = dcs takes the words from the Digital Corpus of Sanskrit's gloss
+# instead, where Monier-Williams has no fitting entry. Nothing is written here that the dictionaries do not say.
+sense_used, sense_miss = 0, []
+_sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'senses_chosen.csv')
+if os.path.exists(_sp):
+    _by_lem = collections.defaultdict(list)
+    for i, L in enumerate(lemmas): _by_lem[L[0]].append(i)
+    _norm = lambda t: re.sub(r'\s+', ' ', t or '')
+
+    def _keys(lem):
+        k = to_slp(lem); out = [k]
+        if k.endswith('t'): out.append(k[:-1] + 'd')
+        out.append(re.sub(r'[YNRn](?=[kKgGcCjJwWqQtTdDpPbB])', 'M', k))
+        return list(dict.fromkeys(out))
+    for c in csv.DictReader(open(_sp, encoding='utf-8')):
+        lem_, up_, g = nfc(c['lemma']), (c.get('upos') or '').strip(), nfc(c['gloss'])
+        idx = [i for i in _by_lem.get(lem_, []) if not up_ or lemmas[i][2] == up_]
+        if not idx: sense_miss.append((lem_, up_, 'no such word')); continue
+        if (c.get('src') or '').strip() == 'dcs':
+            if g not in DCSM.get(lem_, ''): sense_miss.append((lem_, up_, 'not in the DCS gloss')); continue
+            for i in idx: lemmas[i][3], lemmas[i][10] = g, 'd'
+            sense_used += 1; continue
+        found = None
+        for k in _keys(nfc(c.get('key') or '') or lem_):
+            ids = [r[0] for r in db.execute('select k.entry_id from mw_key k join mw_entry e on e.entry_id = k.entry_id where k.key = ? order by e.ord', (k,))]
+            ids += [r[0] for r in db.execute('select entry_id from mw_entry where k1_slp1 = ? order by ord', (k,))]
+            for e in dict.fromkeys(ids):
+                t_, gs_ = db.execute('select text_iast, gloss_short from mw_entry where entry_id = ?', (e,)).fetchone()
+                if g in _norm(t_) or g in _norm(gs_): found = e; break
+            if found: break
+        if not found: sense_miss.append((lem_, up_, 'not in Monier-Williams')); continue
+        mw_record(found)
+        for i in idx:
+            L = lemmas[i]; L[3], L[10] = g, 'm'; L[4] = [found] + [x for x in L[4] if x != found][:2]
+        sense_used += 1
+    print(f'meanings chosen for this text: {sense_used}; not applied {len(sense_miss)} {sense_miss[:10]}')
+
 # ---------------------------------------------------------------- the sandhi proof of what the page shows (25 Dec 2026)
 # The separated words of each line, as the page shows them under "Split sandhi" (compound members joined), are put
 # together again by the rules of external sandhi (tools/sandhi.py, the pada mission's own module, unchanged) and must give
-# the printed letters exactly. A line that does not is reported, and the word where every path fails is shown grey. The two
-# lines of a long-metre seam are not tested (their words are grey: see above).
+# the printed letters exactly. A line that does not is reported, and the word where every path fails is shown grey.
 # the module comes with the shared reader (sanskrit-reader/tools); READER_DIR points at a checkout of it
 sys.path.insert(0, os.path.join(os.environ.get('READER_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.reader')), 'tools'))
 import sandhi as SANDHI
@@ -393,18 +517,30 @@ by_line = collections.defaultdict(list)
 for wi, w in enumerate(words): by_line[w[0]].append(wi)
 seam_lines = {li_of[u] for u in list(SEAM_A) + list(SEAM_B) if u in li_of}
 proof_ok, proof_fail, proof_rows, proof_skip = 0, 0, [], 0
+# A long-metre seam is tested as one: the quarter-lines a word runs across are joined (a cut word without its hyphen)
+# and their words checked together (26 Dec 2026, when the seam words were analysed).
+seam_a_li = {li_of[u] for u in SEAM_A if u in li_of}
+seam_b_li = {li_of[u] for u in SEAM_B if u in li_of}
+proof_groups = []
 for li, wis in by_line.items():
-    if li in seam_lines: proof_skip += 1; continue
-    line = lines[li][5]
+    if li in seam_b_li: continue
+    if li not in seam_a_li: proof_groups.append((li, lines[li][5], wis, 1)); continue
+    text_, wis_, l_ = lines[li][5], list(wis), li
+    while l_ in seam_a_li:
+        l_ += 1
+        text_ = (text_[:-1] if text_.endswith('-') else text_ + ' ') + lines[l_][5]
+        wis_ += by_line.get(l_, [])
+    proof_groups.append((li, text_, wis_, l_ - li + 1)); proof_skip += l_ - li + 1
+for li, line, wis, nl_ in proof_groups:
     forms = [words[wi][3] for wi in wis]
     cpd = {k for k in range(len(wis) - 1) if words[wis[k]][6] and words[wis[k]][6] == words[wis[k + 1]][6]}
     ok_, labels, info = SANDHI.check(line, forms, cpd)
-    if ok_: proof_ok += 1; continue
-    proof_fail += 1
+    if ok_: proof_ok += nl_; continue
+    proof_fail += nl_
     best = info
     hit = wis[-1]
     for wi in wis:
-        if len(SANDHI.letters(line[:wiast[wi][0]])) <= best: hit = wi
+        if wiast[wi] and words[wi][0] == li and len(SANDHI.letters(line[:wiast[wi][0]])) <= best: hit = wi
     grp = [wi for wi in wis if wi == hit or (words[hit][6] and words[wi][6] == words[hit][6])]
     for wi in grp:
         words[wi][16] = 'u'
@@ -412,7 +548,7 @@ for li, wis in by_line.items():
     proof_rows.append([lines[li][7], lines[li][0], line, ' '.join(forms), words[hit][3], word_un[hit][1]])
 with open(f'{OUT}/sandhi_proof_failures.tsv', 'w', encoding='utf-8', newline='') as fo:
     w_ = csv.writer(fo, delimiter='\t'); w_.writerow(['uid', 'ref', 'line', 'separated words', 'word where it fails', 'n']); w_.writerows(proof_rows)
-print(f'sandhi proof: {proof_ok} lines rebuilt exactly, {proof_fail} not (grey), {proof_skip} seam lines not tested')
+print(f'sandhi proof: {proof_ok} lines rebuilt exactly, {proof_fail} not (grey); {proof_skip} of them tested in seams')
 
 # ---------------------------------------------------------------- notes, the editions, Pargiter, the OCR
 notes = {}
@@ -488,5 +624,5 @@ json.dump(dict(pd=PD, proof=dict(ok=proof_ok, fail=proof_fail, seam=proof_skip),
                corrected=sum(1 for r in review if r[10] == 'corrected by the project'), checked=sum(1 for r in review if r[10] == 'checked by hand'),
                seams=len(SEAMS), seam_words=sum(1 for r in review if r[10].startswith('seam')), rules=len(rule_log), review_rows=len(review), lines=len(lines), words=len(words), compounds=cpd_n, lemmas=len(lemmas), mw=len(mw), grey=dict(grey),
                notes=len(notes), eds_rows=len(eds_rows), pargiter=len(par),
-               status=dict(collections.Counter(P.status)), gloss_src=dict(collections.Counter(L[10] for L in lemmas))),
+               status=dict(collections.Counter(P.status)), gloss_src=dict(collections.Counter(L[10] for L in lemmas)), senses_chosen=sense_used),
           open(f'{OUT}/stats.json', 'w'), ensure_ascii=False, indent=1)

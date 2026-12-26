@@ -1,14 +1,14 @@
 {
- "app": 36,
- "words": 4,
- "dict": 4,
+ "app": 37,
+ "words": 6,
+ "dict": 6,
  "eds": 1,
  "changes": 1,
- "senses": 1,
- "index": 2,
+ "senses": 2,
+ "index": 5,
  "alltext": 2,
  "date": "26 December 2026",
  "note": "Version numbers of the page's program and data files. Raise a number when its file changes.",
- "mwfull": 1,
+ "mwfull": 2,
  "tr": 1
 }

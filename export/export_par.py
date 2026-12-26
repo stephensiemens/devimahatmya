@@ -166,6 +166,28 @@ def verb_table(w, L):
     return None
 
 
+def nom_stem(p):
+    n = sorted(forms(Pada.Subanta(p, Linga.Napumsaka, Vibhakti.Prathama, Vacana.Eka)) or [''], key=lambda x: (not x.endswith('t'), x))[0]
+    return n[:-1] if n.endswith('am') else n
+
+
+STEM_SEQS = [[]] + [[u] for u in UPA] + [[u, v] for u in UPA for v in UPA if u != v]
+_stem_memo = {}
+def stem_prefixes(pe, lem):
+    """the preverbs (possibly none) with which the participle pe's root gives the stem lem, or None"""
+    key = (repr(pe.dhatu_entry.dhatu), str(pe.krt), lem)
+    if key not in _stem_memo:
+        _stem_memo[key] = None
+        for q in STEM_SEQS:
+            if q and q[0][0] != lem[0]: continue
+            try:
+                dh = pe.dhatu_entry.dhatu.with_prefixes(q) if q else pe.dhatu_entry.dhatu
+                if nom_stem(Pratipadika.krdanta(dh, pe.krt)) == lem: _stem_memo[key] = q; break
+            except (Exception, BaseException) as ex:
+                if isinstance(ex, KeyboardInterrupt): raise
+    return _stem_memo[key]
+
+
 def part_table(w, L):
     """a participle: declined from the stem the grammar derives from its root (kta, śatṛ, śānac …), with its preverbs"""
     g = w[5]
@@ -181,13 +203,17 @@ def part_table(w, L):
         if e.vibhakti != VIB[CASES.index(case)] or e.vacana != VAC[NUMS.index(num)]: continue
         ct = pe.dhatu_entry.clean_text
         base = next((x for x in ([lem] + ([lem[:-2] + 'i', lem[:-2]] if lem.endswith('ay') else [])) if x.endswith(ct)), None)
-        if not base: continue                     # (a causative is filed under its stem: nipātay, the grammar's ni + pāti)
-        rest, pre = base[:len(base) - len(ct)], []
-        while rest:                               # the preverbs, written before the root without sandhi (ni-han, sam-gam)
-            u = next((u for u in sorted(UPA, key=len, reverse=True) if rest.startswith(u)), None)
-            if not u: break
-            pre.append(u); rest = rest[len(u):]
-        if rest: continue
+        if base:                                  # (a causative is filed under its stem: nipātay, the grammar's ni + pāti)
+            rest, pre = base[:len(base) - len(ct)], []
+            while rest:                           # the preverbs, written before the root without sandhi (ni-han, sam-gam)
+                u = next((u for u in sorted(UPA, key=len, reverse=True) if rest.startswith(u)), None)
+                if not u: break
+                pre.append(u); rest = rest[len(u):]
+            if rest: continue
+        elif int(V) >= 6:                         # a dictionary form that is the participle's own stem (vibhinna, āśrita),
+            pre = stem_prefixes(pe, lem)          # as the corrections of 26 Dec 2026 give it (v6 on; v3–v4 unchanged):
+            if pre is None: continue              # the preverbs with which the root gives that stem
+        else: continue
         dh = pe.dhatu_entry.dhatu.with_prefixes(pre) if pre else pe.dhatu_entry.dhatu
         key = (repr(dh), str(pe.krt))
         if key in seen: continue
@@ -213,7 +239,7 @@ for w in W:
     w[11], w[12], w[13] = -1, -1, 0
     L = LM[w[4]]
     g = w[5]
-    if not w[3] or g.get('case') == 'Cpd' or (g.get('verbform') and g.get('verbform') != 'Part'): stat['skip'] += 1; continue
+    if not w[3] or g.get('case') == 'Cpd' or (g.get('verbform') and (g.get('verbform') != 'Part' or int(V) < 4)): stat['skip'] += 1; continue   # participles from v4
     if g.get('verbform') == 'Part':
         r = part_table(w, L); kind = 'participle'
     elif g.get('person'):
