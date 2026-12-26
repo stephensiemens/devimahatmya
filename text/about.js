@@ -6,7 +6,7 @@ function aboutHTML() {
   const prow = (k, label) => H[k] ? `<tr><td>${label}</td><td>${n(H[k])}</td></tr>` : '';
   return `<a class="back" href="#">‹ Chapters</a>
 <h1>Documentation</h1>
-<p class="sub">Below is the process behind this text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
+<p class="sub">Outlined below is the process behind the Sanskrit text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
 
 <p class="lead">We transcribed seven printed editions letter for letter and compared them line by line, going back to the printed page wherever one or two of them disagreed with the rest. From that comparison we settled a single reading text, numbered so that each verse holds a complete sentence. We then separated its words by undoing the sandhi that joins them in writing, and confirmed every separation by joining the words again and getting back the printed letters. Each word was looked up among forms that scholars have already analysed, which gives its dictionary form and grammar, and the dictionary form leads to its entry in Monier-Williams. Anything we could not confirm is shown in <span class="uncx">grey</span>.</p>
 
