@@ -61,7 +61,8 @@ ${prow('lexicon', 'one analysis in the corpus')}${prow('lexicon (ambiguous)', 't
 <h2>4. The translation</h2>
 <p>The English is Pargiter's 1904 translation, shown after the verses each paragraph covers. It was made from the printed text of his day, so it occasionally differs from ours. His footnote marks are kept, but not the notes themselves.</p>
 
-<h2>5. Still to come</h2>
+<h2>5. In progress</h2>
+<p>Milestones currently in process, to be implemented at a future date:</p>
 <ul>
 <li>Analysing the words that run across two quarter-lines in the longer metres.</li>
 <li>A word-by-word review of the analysis.</li>
