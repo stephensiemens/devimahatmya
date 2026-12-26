@@ -9,8 +9,8 @@ function aboutHTML() {
 
 <p class="lead">Seven printed editions were transcribed from their pages, letter for letter, and compared half-verse by half-verse; wherever one or two of them stood apart, the page was read again. From that comparison one reading text was settled, with the project's own verse numbering, in which the grammar of the Sanskrit decides how the lines group into verses. Its words were then separated by undoing the sandhi that joins them in writing, and each separation was proven by joining the words again and recovering the printed letters. Each separated form was identified by looking it up among word forms that scholars have already analysed, which gives its dictionary form and grammar; the dictionary form leads to its entry in Monier-Williams. Last, everything the page shows was tested once more by the rules of sandhi. What could not be confirmed is shown in <span class="uncx">grey</span>, and every correction is recorded.</p>
 
-<h2>1. Sources</h2>
-<h3>1.1 The seven editions</h3>
+<h2>1. References</h2>
+<h3>1.1 Editions compared</h3>
 <ul>
 <li><b>Gita Press</b>: <i>Durgāsaptaśatī</i>, Gita Press, Gorakhpur, 21st edition.</li>
 <li><b>Hari Krishna Sharma</b>: <i>Durgāsaptaśatī</i> with seven Sanskrit commentaries, ed. Hari Krishna Sharma and Vasudeva Sharma, Khemraj Shrikrishnadas, Bombay.</li>
@@ -20,8 +20,9 @@ function aboutHTML() {
 <li><b>Bombay</b>: the Veṅkaṭeśvara Press text of the <i>Mārkaṇḍeyapurāṇa</i>, Bombay, 1889–90 (adhyāyas 78–90).</li>
 <li><b>Baroda</b>: <i>Mārkaṇḍeyapurāṇam</i>, critically edited by M. L. Wadekar, Oriental Institute, M. S. University of Baroda, Vadodara, 2011, vol. II (adhyāyas 76–88).</li>
 </ul>
-<p>The editions' own texts are not reproduced here: they belong to their publishers. The transcriptions and the record of every reading are kept in the project's archive.</p>
-<h3>1.2 For the words and the translation</h3>
+<p>The text was established by comparing these editions line by line. None of them is reproduced here: their texts belong to their publishers. The transcriptions and the record of every reading are kept in the project's archive.</p>
+<h3>1.2 Where the grammar, meanings and translation come from</h3>
+<p>The grammar of each word, its meaning and the English translation are drawn from these works, each credited as its licence requires:</p>
 <ul>
 <li><b>DCS</b>: O. Hellwig, <i>The Digital Corpus of Sanskrit</i>, used under CC BY 4.0. It supplies ${n(306810)} analysed word forms from many texts. It has analysed only the first fifteen verses of the Devī Māhātmya itself.</li>
 <li><b>Heritage</b>: G. Huet, <i>The Sanskrit Heritage Site</i> (INRIA), segmenter and morphological analyser, run offline.</li>

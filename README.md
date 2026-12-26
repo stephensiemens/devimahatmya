@@ -34,9 +34,9 @@ The project's archive is not in this repository: the editions' transcriptions, t
 
 `up` reads the file from GitHub's public raw address (this repository is public since 25 December 2026; v2–v5 were released through the relay folder `devimahatmya/site/` of `stephensiemens/ramayana`).
 
-## Sources and licences
+## References and licences
 
-- **The text** was established from seven printed editions (listed on the page's Documentation). Where they differ in wording it keeps the readings of Gita Press's *Durgāsaptaśatī* (Gorakhpur, 21st ed.), with one misprint corrected. The verse numbering and its grouping are the project's own. The roman word division follows Devadatta Kālī's printed roman text, with 25 divisions added by hand. No edition's text, notes, apparatus or translation is reproduced.
+- **The text** was established by comparing seven printed editions (listed on the page's Documentation). Where they differ in wording it keeps the readings of Gita Press's *Durgāsaptaśatī* (Gorakhpur, 21st ed.), with one misprint corrected. The verse numbering and its grouping are the project's own. The roman word division follows Devadatta Kālī's printed roman text, with 25 divisions added by hand. No edition's text, notes, apparatus or translation is reproduced.
 - **Word analysis.** The analysed word forms come from the Digital Corpus of Sanskrit (O. Hellwig), used under CC BY 4.0. Forms the corpus lacks were analysed with the Sanskrit Heritage engine (G. Huet, INRIA).
 - **Dictionary.** The Monier-Williams entries (`site/dm-book1-dict-*`, and the glosses in the other data files) are taken from the Cologne Digital Sanskrit Dictionaries (Cologne University, https://www.sanskrit-lexicon.uni-koeln.de), digitization of M. Monier-Williams, *A Sanskrit–English Dictionary*, Oxford, 1899. They are used under CC BY-SA 4.0, and that dictionary material is shared under the same licence.
 - **Translation.** F. E. Pargiter, *The Mārkaṇḍeya Purāṇa*, Calcutta, 1904: public domain.
