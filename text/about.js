@@ -28,6 +28,8 @@ function aboutHTML() {
 <li><b>Sanskrit Heritage</b>, by G. Huet, INRIA: a morphological analyser, for forms the corpus lacks.</li>
 <li><b>Monier-Williams</b>, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899, from the Cologne Digital Sanskrit Dictionaries, used under CC BY-SA 4.0. The dictionary material on this site is shared under the same licence.</li>
 <li><b>Pargiter</b>, F. E., <i>The Mārkaṇḍeya Purāṇa, translated with notes</i>, Calcutta, 1904.</li>
+<li><b>Dutt</b>, M. N., <i>A Prose English Translation of Markandeya Puranam</i>, Calcutta, 1896, pp. 333–379.</li>
+<li><b>Wortham</b>, B. Hale, "Translation of Books 81–93 of the Mârkaṇḍeya Purâṇa", <i>Journal of the Royal Asiatic Society</i>, new series, 17, 1885, pp. 221–274.</li>
 </ul>
 <p>All of this material is stored on this site, so the page works without relying on any outside service.</p>
 
@@ -58,8 +60,14 @@ function aboutHTML() {
 ${prow('lexicon', 'one analysis in the corpus')}${prow('lexicon (ambiguous)', 'the most common of several')}${prow('compound division', 'compound split automatically')}${prow('site rule (indeclinable)', 'indeclinable, by the adjustment above')}${prow('Heritage engine', 'Sanskrit Heritage')}${prow('Heritage engine (compound)', 'Sanskrit Heritage, compound')}${prow('corrected by the project', 'corrected after a failed check')}${prow('checked by hand', 'checked by hand')}${prow('unresolved', 'not identified, shown in grey')}${prow('seam (word across two half-lines; not analysed)', 'across two quarter-lines, shown in grey')}
 </table>
 
-<h2>4. The translation</h2>
-<p>The English is Pargiter's 1904 translation, shown after the verses each paragraph covers. It was made from the printed text of his day, so it occasionally differs from this text. His footnote marks are kept, but not the notes themselves.</p>
+<h2>4. The translations</h2>
+<p>Three English translations, all in the public domain, can be shown after the verses each paragraph covers; the menu beside the Translation button chooses one. Each was made from a printed text of its day, so it occasionally differs from this text.</p>
+<ul>
+<li><b>Pargiter</b> (1904) translates in paragraphs of several verses. His footnote marks are kept, but not the notes themselves.</li>
+<li><b>Dutt</b> (1896) gives roughly a paragraph to each verse, unnumbered. Each paragraph was placed by comparing it with Wortham's numbered verses.</li>
+<li><b>Wortham</b> (1885) numbers his verses as the Calcutta edition does, so lines that edition lacks have no paragraph of his. He shortens 2.39–2.46, as his note there says.</li>
+</ul>
+<p>Dutt's and Wortham's notes follow their paragraphs, and their spellings are kept as printed.</p>
 
 <h2>5. In progress</h2>
 <p>Milestones currently in process, to be implemented at a future date:</p>

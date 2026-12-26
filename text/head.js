@@ -1,4 +1,4 @@
-/* Devī Māhātmya study, stephensiemens.com/devimahatmya. The project's established text (seven editions cross-checked; the project's numbering, grouped by grammar; word-divided IAST) with clickable words and F. E. Pargiter's translation (1904). The editions collated for the text are not reproduced (FEAT.editions is off; their texts belong to their publishers). Adapted on 25 Dec 2026 from the Rāmāyaṇa page's program (v31). */
+/* Devī Māhātmya study, stephensiemens.com/devimahatmya. The project's established text (seven editions cross-checked; the project's numbering, grouped by grammar; word-divided IAST) with clickable words and three public-domain English translations (Pargiter 1904, Dutt 1896, Wortham 1885). The editions collated for the text are not reproduced (FEAT.editions is off; their texts belong to their publishers). Adapted on 25 Dec 2026 from the Rāmāyaṇa page's program (v31). */
 (function () {
 'use strict';
 const BASE = window.RCE_BASE || './';
@@ -25,6 +25,10 @@ const CONFIG = Object.assign({
   chapterNote: 'The verse numbering follows the grammar where the editions group the lines differently. <a href="#about-numbering">Why</a>',
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
+  translations: [                     // the English translations, all public domain: the first is in the book file, the others in FILE.tr
+    { key: 'pargiter', label: 'PARGITER (1904)', name: 'Pargiter (1904)' },
+    { key: 'dutt', label: 'DUTT (1896)', name: 'Dutt (1896)' },
+    { key: 'wortham', label: 'WORTHAM (1885)', name: 'Wortham (1885)' }],
   features: {}
 }, window.RCE_CONFIG || {});
 const FEAT = Object.assign({
@@ -35,10 +39,10 @@ const FEAT = Object.assign({
   concordance: true,  // in a word's panel, how often it occurs in every book, with links
   search: true,       // searching the whole text for a word or phrase
   editions: false,    // the seven editions line by line: built, but not published (the editions' texts are their publishers')
-  translation: true   // Pargiter's English translation (1904), paragraph by paragraph
+  translation: true   // the English translations (Pargiter 1904, Dutt 1896, Wortham 1885), paragraph by paragraph
 }, CONFIG.features || {});
 FEAT.concordance = false;   // one book: counts across books mean nothing here
-const VER = /*VERSIONS*/{ words: 1, dict: 1, eds: 1, changes: 1, senses: 1, index: 1, alltext: 1, mwfull: 1 };
+const VER = /*VERSIONS*/{ words: 1, dict: 1, eds: 1, changes: 1, senses: 1, index: 1, alltext: 1, mwfull: 1, tr: 1 };
 const FILE = {
   words: b => `dm-book${b}-v${VER.words}.txt?v=${VER.words}`,
   dict: b => `dm-book${b}-dict-v${VER.dict || VER.words}.txt?v=${VER.dict || VER.words}`,
@@ -48,7 +52,8 @@ const FILE = {
   eds: b => `dm-book${b}-eds-v${VER.eds}.txt?v=${VER.eds}`,                   // the seven editions, line by line (not published)
   index: () => `dm-index-v${VER.index}.txt?v=${VER.index}`,
   alltext: () => `dm-alltext-v${VER.alltext}.txt?v=${VER.alltext}`,
-  mwfull: () => `dm-mwfull-v${VER.mwfull}.txt?v=${VER.mwfull}` };   // the Monier-Williams entries the dictionary file shortens, in full
+  mwfull: () => `dm-mwfull-v${VER.mwfull}.txt?v=${VER.mwfull}`,     // the Monier-Williams entries the dictionary file shortens, in full
+  tr: () => `dm-tr-v${VER.tr}.txt?v=${VER.tr}` };                     // the translations after Pargiter's, loaded when one is chosen
 const fmt = n => n.toLocaleString('en-US');
 const TOTAL = BOOKS.reduce((s, b) => s + b[4], 0);
 
@@ -390,7 +395,7 @@ const cssDM = `
 #rce .cth [lang="sa"] { font: 21px/1.2 var(--skt); color: var(--ink); margin-right: 6px; }
 #rce .ln.spk { color: var(--soft); font-size: .86em; font-style: italic; }
 #rce .text:not(.iast) .ln.spk { font-style: normal; }
-#rce .edsel { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--text); max-width: 190px; }
+#rce .edsel, #rce .trsel { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--text); max-width: 190px; }
 #rce .ednote { font-size: 14.5px; color: var(--soft); background: var(--wash); border-left: 3px solid var(--green-soft); padding: 8px 12px; margin: 0 0 16px; }
 #rce .eds { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 15px; }
 #rce .eds td { border-top: 1px solid var(--rule); padding: 6px 6px 6px 0; vertical-align: top; }
@@ -430,7 +435,7 @@ ROOT.innerHTML = `
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
     <p>The text for this project was established by comparing seven printed editions: four printings of the Durgāsaptaśatī, one of them with seven Sanskrit commentaries; the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90; and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. Where the editions divide the verses differently, this text follows the grammar, so that each verse holds a complete sentence.</p>
-    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's, from 1904.</p>
+    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
 </div>
@@ -445,7 +450,8 @@ ROOT.innerHTML = `
     <span class="grow"></span>
     <button class="tgl splitT" aria-pressed="false" title="Show the words of each line separately, with the sandhi undone">Split sandhi</button>
     <button class="tgl wordsT" aria-pressed="false" title="Show each word's dictionary form, grammar and meaning under its verse">Show parsing</button>
-    <button class="tgl trT" aria-pressed="false" title="Show F. E. Pargiter's English translation (1904) after the verses it covers">Translation</button>
+    <button class="tgl trT" aria-pressed="false" title="Show an English translation after the verses it covers">Translation</button>
+    <select class="trsel" aria-label="Which translation" title="Pargiter (1904), Dutt (1896) or Wortham (1885)" hidden></select>
     <div class="tabs" role="group" aria-label="Script: Devanāgarī or roman letters"><button data-sc="dev" lang="sa" title="Show the text in Devanāgarī">अ</button><button data-sc="iast" title="Show the text in roman letters (IAST)">a</button></div>
     <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to undo the sandhi itself, use Split sandhi.">Word spacing</button></div>
   </div>
@@ -499,11 +505,11 @@ ROOT.innerHTML = `
 <div class="about" hidden></div>
 <div class="search" hidden></div>
 <div class="credits" hidden>
-  <p>Text established by comparing seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams (Cologne Digital Sanskrit Dictionaries, CC BY-SA 4.0) · translation: F. E. Pargiter (1904) · <a href="#about">Documentation</a></p>
+  <p>Text established by comparing seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams (Cologne Digital Sanskrit Dictionaries, CC BY-SA 4.0) · translations: F. E. Pargiter (1904), M. N. Dutt (1896), B. Hale Wortham (1885) · <a href="#about">Documentation</a></p>
 </div>`;
 const $ = s => ROOT.querySelector(s);
 
-const st = { book: 1, sarga: 1, script: 'dev', rspace: 'div', view: 'read', words: false, last: {}, ed: '', tr: false };
+const st = { book: 1, sarga: 1, script: 'dev', rspace: 'div', view: 'read', words: false, last: {}, ed: '', tr: false, trk: 'pargiter' };
 let HL = -1;
 try { Object.assign(st, JSON.parse(localStorage.getItem('dm-state') || '{}')); } catch (e) {}
 st.view = 'read';   // the page always opens on the text
