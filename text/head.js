@@ -417,7 +417,7 @@ ROOT.innerHTML = `
     <h1 lang="sa">देवीमाहात्म्यम्</h1>
     <p class="sub">Devī Māhātmya</p>
     <hr>
-    <p class="lede">The Devī Māhātmya is thirteen chapters of the Mārkaṇḍeya Purāṇa, here in a text established by comparing seven printed editions. Click any word for its meaning and grammar, search the whole text, or print vocabulary lists for any passage.</p>
+    <p class="lede">The Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, in a text established by comparing seven printed editions. Click any word for its meaning and grammar, search the whole text, or print vocabulary lists for any passage.</p>
     <form class="goto" role="search"><input type="text" class="gq" placeholder="${FEAT.search ? 'A verse (5.12) or a word' : 'Go to a verse, e.g. 5.12'}" aria-label="${FEAT.search ? 'Go to a verse (chapter.verse), or search the text for a word' : 'Go to a verse: chapter, verse'}"><button class="btn" type="submit">Go</button></form>
     <p class="resume" hidden><a href="#"></a></p>
   </header>
