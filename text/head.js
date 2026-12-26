@@ -444,7 +444,7 @@ ROOT.innerHTML = `
     <button class="tgl wordsT" aria-pressed="false" title="Show each word's dictionary form, grammar and meaning under its verse">Show parsing</button>
     <button class="tgl trT" aria-pressed="false" title="Show F. E. Pargiter's English translation (1904) after the verses it covers">Translation</button>
     <div class="tabs" role="group" aria-label="Script: Devanāgarī or roman letters"><button data-sc="dev" lang="sa" title="Show the text in Devanāgarī">अ</button><button data-sc="iast" title="Show the text in roman letters (IAST)">a</button></div>
-    <div class="tabs spT" role="group" aria-label="Spacing of the roman letters" hidden><button data-sp="print" title="Roman letters spaced as the Devanāgarī is printed: words that the sandhi joins stay joined (kathyate'ṣṭamaḥ)">As printed</button><button data-sp="div" title="Roman letters with the words divided wherever the sandhi lets them stand apart (kathyate 'ṣṭamaḥ), as Kālī prints the roman text. The sandhi itself is not undone: for that, use Split sandhi.">Words divided</button></div>
+    <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to undo the sandhi itself, use Split sandhi.">Word spacing</button></div>
   </div>
   <p class="qmsg" hidden></p>
   <div class="printui" aria-label="Vocabulary lists">

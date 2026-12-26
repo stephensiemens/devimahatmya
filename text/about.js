@@ -40,7 +40,7 @@ function aboutHTML() {
 <p>The verse numbers follow no single edition: 578 verses in all. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, the grammar decides, so that a verse holds a complete sentence and never breaks one off in the middle. Gita Press, for example, prints 42 single-line verses, and about half of them split a sentence in two.</p>
 <p>As a result the numbers here match Gita Press's in 428 verses and differ in 150, and Baroda's run one ahead from 4.32, 8.55 and 11.23. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
-<p>The roman text can be read as printed, or with the words divided wherever the sandhi lets them stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Neither undoes the sandhi itself; "Split sandhi" does that.</p>
+<p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; "Split sandhi" is what undoes the sandhi itself.</p>
 
 <h2>3. The words</h2>
 <p>Every word has been analysed by computer. The analysis has <b>not yet been checked by a scholar</b>.</p>
