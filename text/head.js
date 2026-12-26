@@ -426,7 +426,7 @@ ROOT.innerHTML = `
   </section>
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
-    <p>This text was established by comparing seven printed editions: four printings of the Durgāsaptaśatī, one of them with seven Sanskrit commentaries; the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90; and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. Where the editions group the lines differently, they are grouped here by the grammar, so that each verse holds a complete sentence. <a href="#about-numbering">Why the numbering differs</a>.</p>
+    <p>The text for this project was established by comparing seven printed editions: four printings of the Durgāsaptaśatī, one of them with seven Sanskrit commentaries; the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90; and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. Where the editions divide the verses differently, this text follows the grammar, so that each verse holds a complete sentence.</p>
     <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's, from 1904.</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
