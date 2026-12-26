@@ -8,7 +8,7 @@ function aboutHTML() {
 <h1>Documentation</h1>
 <p class="sub">Outlined below is the process behind the Sanskrit text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
 
-<p class="lead">Each word of the text is separated by undoing the sandhi that joins it to its neighbours, and every separation is confirmed by rejoining the words and recovering the printed letters. Each separated form is then matched against forms already analysed by scholars, which gives its dictionary form and grammar and leads to its entry in Monier-Williams. The text itself is based on seven printed editions compared line by line, and its verses are numbered so that each holds a complete sentence. Anything not confirmed is shown in <span class="uncx">grey</span>.</p>
+<p class="lead">A reading text built by comparing seven printed editions, with every word separated, parsed and linked to its entry in Monier-Williams. Words whose analysis is not yet certain are shown in <span class="uncx">grey</span>.</p>
 
 <h2>1. References</h2>
 <h3>1.1 Editions compared</h3>
