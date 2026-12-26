@@ -30,6 +30,10 @@ const CONFIG = Object.assign({
   sensesLabels: {
     mw: n => `In the Devī Māhātmya: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (Devīm.)`,
     mw2: n => `In the Mārkaṇḍeya Purāṇa: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (MārkP.), not always from these chapters` },
+  glossLabels: {                      // where the short meaning beside a word comes from (reader 1.7.0)
+    m: ['Monier-Williams', 'The sense in Monier-Williams that fits this word in this text (not always its first)'],
+    f: ['Monier-Williams’ first sense', 'The first sense Monier-Williams gives'] },
+  uncText: { c: 'Least certain: this compound was divided into its parts automatically, from a list of attested words.' },
   translations: [                     // the English translations, all public domain: the first is in the book file, the others in FILE.tr
     { key: 'pargiter', label: 'PARGITER (1904)', name: 'Pargiter (1904)' },
     { key: 'dutt', label: 'DUTT (1896)', name: 'Dutt (1896)' },
@@ -429,7 +433,7 @@ const chapRow = c => `<li><a class="kanda live" href="${href(c)}">
 const caritaBlock = k => `<li class="carita"><div class="cth"><span lang="sa">${CARITA[k][1]}</span> ${CARITA[k][0]} <span class="note">· ${CARITA[k][2]}</span></div>
   <ol class="kandas">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].filter(c => CHAP[c][3] === k).map(chapRow).join('')}</ol></li>`;
 
-const HINT = '<p class="hint" style="font-size:16px;color:var(--ink)">Click any word to see its meaning and grammar.</p><p class="hint" style="margin-top:10px">Click a verse number for all of its words.</p><p class="hint" style="margin-top:10px">The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain.</p>';
+const HINT = '<p class="hint" style="font-size:16px;color:var(--ink)">Click any word to see its meaning and grammar.</p><p class="hint" style="margin-top:10px">Click a verse number for all of its words.</p><p class="hint" style="margin-top:10px">The grammar and meanings were found automatically; words in <span class="uncx">grey</span> are the least certain.</p>';
 ROOT.innerHTML = `
 <div class="home" hidden>
   <header class="hero">
@@ -446,7 +450,7 @@ ROOT.innerHTML = `
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
     <p>The text for this project was established by comparing seven printed editions: four printings of the Durgāsaptaśatī, one of them with seven Sanskrit commentaries; the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90; and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. Where the editions divide the verses differently, this text follows the grammar, so that each verse holds a complete sentence.</p>
-    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
+    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically; words in <span class="uncx">grey</span> are the least certain. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
 </div>

@@ -4,7 +4,7 @@
 
 **Translations:** only what is legally clear. Coburn, Satyananda and Kālī are modern and stay out.
 
-**Public wording.** The page and this repository name no person and say nothing about how the work was produced beyond what the Documentation describes. The word analysis is described as automatic and unreviewed until it is reviewed.
+**Public wording.** The page and this repository name no person and say nothing about how the work was produced beyond what the Documentation describes. The word analysis is described as automatic. The owner decided on 26 Dec 2026 that the page does not say whether it has been checked.
 
 **The page.** stephensiemens.com/devimahatmya is WordPress page 424; its files are `dm-…`.
 - Release from a browser with the owner's WordPress session. Never type, ask for or store a password.
@@ -15,7 +15,6 @@
 **Builds.**
 - `./build.sh` must reproduce every file already in `site/`.
 - Corrections go into `export/corrections/`. The project's own carry `by` = project and are never presented as a scholar's check.
-- The word analysis is unreviewed, and the page must keep saying so.
 
 **The archive** is kept privately (`_SANSKRIT DEVI MAHATMYA PT7`) and stays out of git, as do internal notes and the revision list. Its standing rules:
 - The DM numbering and 08 ESTABLISHING TEXT are not reopened.
