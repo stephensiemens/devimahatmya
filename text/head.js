@@ -26,6 +26,10 @@ const CONFIG = Object.assign({
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
   splitHint: () => `<b>Sandhi split.</b> Under each line stand its words one by one, each in the form it has on its own, before a pause (<span lang="sa">${st.script === 'dev' ? 'ततः, पुनः, कश्चित्' : 'tataḥ, punaḥ, kaścit'}</span>). The parts of a compound are joined by hyphens. Click any word for its grammar and meaning; choose <b>Merged</b> to see only the lines.`,
+  sensesFile: true,                   // the senses Monier-Williams cites from this text or its Purāṇa (FILE.senses)
+  sensesLabels: {
+    mw: n => `In the Devī Māhātmya: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (Devīm.)`,
+    mw2: n => `In the Mārkaṇḍeya Purāṇa: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (MārkP.), not always from these chapters` },
   translations: [                     // the English translations, all public domain: the first is in the book file, the others in FILE.tr
     { key: 'pargiter', label: 'PARGITER (1904)', name: 'Pargiter (1904)' },
     { key: 'dutt', label: 'DUTT (1896)', name: 'Dutt (1896)' },
@@ -49,7 +53,7 @@ const FILE = {
   dict: b => `dm-book${b}-dict-v${VER.dict || VER.words}.txt?v=${VER.dict || VER.words}`,
   text: b => `dm-text${b}-v1.txt?v=1`,
   changes: b => `dm-book${b}-changes-v${VER.changes}.txt?v=${VER.changes}`,   // none yet: the program carries on without it
-  senses: b => `dm-book${b}-senses-v${VER.senses}.txt?v=${VER.senses}`,       // none yet
+  senses: b => `dm-book${b}-senses-v${VER.senses}.txt?v=${VER.senses}`,       // the senses Monier-Williams cites from this text or its Purāṇa
   eds: b => `dm-book${b}-eds-v${VER.eds}.txt?v=${VER.eds}`,                   // the seven editions, line by line (not published)
   index: () => `dm-index-v${VER.index}.txt?v=${VER.index}`,
   alltext: () => `dm-alltext-v${VER.alltext}.txt?v=${VER.alltext}`,
