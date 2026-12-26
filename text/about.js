@@ -8,7 +8,7 @@ function aboutHTML() {
 <h1>Documentation</h1>
 <p class="sub">Outlined below is the process behind the Sanskrit text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
 
-<p class="lead">We transcribed seven printed editions letter for letter and compared them line by line, going back to the printed page wherever one or two of them disagreed with the rest. From that comparison we settled a single reading text, numbered so that each verse holds a complete sentence. We then separated its words by undoing the sandhi that joins them in writing, and confirmed every separation by joining the words again and getting back the printed letters. Each word was looked up among forms that scholars have already analysed, which gives its dictionary form and grammar, and the dictionary form leads to its entry in Monier-Williams. Anything we could not confirm is shown in <span class="uncx">grey</span>.</p>
+<p class="lead">Each word of the text is separated by undoing the sandhi that joins it to its neighbours, and every separation is confirmed by rejoining the words and recovering the printed letters. Each separated form is then matched against forms already analysed by scholars, which gives its dictionary form and grammar and leads to its entry in Monier-Williams. The text itself is based on seven printed editions compared line by line, and its verses are numbered so that each holds a complete sentence. Anything not confirmed is shown in <span class="uncx">grey</span>.</p>
 
 <h2>1. References</h2>
 <h3>1.1 Editions compared</h3>
@@ -33,12 +33,12 @@ function aboutHTML() {
 
 <h2>2. The text</h2>
 <h3>2.1 Transcription and comparison</h3>
-<p>Each edition was typed exactly as printed, misprints included. The seven were then lined up line by line, and wherever one or two disagreed with the rest we checked the printed page again, so that a difference between them reflects the books themselves and not a typing slip. The Baroda edition was read twice, independently, and then checked against a machine reading of the same scan; no errors in our reading turned up.</p>
+<p>Each edition was typed exactly as printed, misprints included. The seven were then lined up line by line, and wherever one or two disagreed with the rest, the printed page was checked again, so that a difference between them reflects the books themselves and not a typing slip. The Baroda edition was read twice, independently, and then checked against a machine reading of the same scan; no errors in the reading turned up.</p>
 <h3>2.2 The wording</h3>
 <p>The text agrees closely with the nineteenth-century printings of the Mārkaṇḍeya Purāṇa: ${n(S.pd && S.pd.cal_or_bom)} of its ${n(S.pd && S.pd.lines)} lines of verse have the same words as the Calcutta or Bombay edition, and ${n(S.pd && S.pd.both)} as both. Where the editions differ in wording, it follows Gita Press, the edition most widely used for recitation. One misprint there is corrected: <i>udagrākhyo</i> at 2.40, as the other six read. No line is added or left out, and the speaker lines are given plainly.</p>
-<h3 id="doc-numbering">2.3 The numbering, and why it is our own</h3>
-<p>The verse numbers are our own: 578 verses in all. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, we let the grammar decide, so that a verse holds a complete sentence and never breaks one off in the middle. Gita Press, for example, prints 42 single-line verses, and about half of them split a sentence in two.</p>
-<p>As a result our numbers match Gita Press's in 428 verses and differ in 150, and Baroda's run one ahead of ours from 4.32, 8.55 and 11.23. A reference such as 5.12 on this site means our chapter 5, verse 12.</p>
+<h3 id="doc-numbering">2.3 The numbering, and why it differs</h3>
+<p>The verse numbers follow no single edition: 578 verses in all. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, the grammar decides, so that a verse holds a complete sentence and never breaks one off in the middle. Gita Press, for example, prints 42 single-line verses, and about half of them split a sentence in two.</p>
+<p>As a result the numbers here match Gita Press's in 428 verses and differ in 150, and Baroda's run one ahead from 4.32, 8.55 and 11.23. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
 <p>The roman text can be read as printed, or with the words divided wherever the sandhi lets them stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Neither undoes the sandhi itself; "Split sandhi" does that.</p>
 
@@ -46,7 +46,7 @@ function aboutHTML() {
 <p>Every word has been analysed by computer. The analysis has <b>not yet been checked by a scholar</b>.</p>
 <h3>3.1 Undoing sandhi</h3>
 <p>Written Sanskrit runs its words together as they are spoken: <i>tat</i> and <i>utpattim</i> are printed <i>tad utpattiṃ</i>, and <i>ca</i> and <i>api</i> become <i>cāpi</i>. These joins follow fixed rules, such as <i>a</i> + <i>a</i> giving <i>ā</i>.</p>
-<p>Our program applies the rules in reverse. It tries every way the printed letters could have come from separate words and keeps only splits whose pieces are real, attested words, preferring the most common reading and the one that fits its neighbours. It then rejoins the pieces by the same rules and accepts a split only if that gives back the printed letters exactly. A second, independent program split the bare letters on its own, and every line where the two disagreed was set aside for review. "Split sandhi" shows the result under each line.</p>
+<p>The analysis applies the rules in reverse. It tries every way the printed letters could have come from separate words and keeps only splits whose pieces are real, attested words, preferring the most common reading and the one that fits its neighbours. It then rejoins the pieces by the same rules and accepts a split only if that gives back the printed letters exactly. A second, independent program split the bare letters on its own, and every line where the two disagreed was set aside for review. "Split sandhi" shows the result under each line.</p>
 <h3>3.2 Identifying each word</h3>
 <p>Rather than cutting off endings by rule, the program looks up the whole form in the Digital Corpus of Sanskrit, which lists forms already analysed in other texts with their dictionary form and grammar: <i>uvāca</i>, for instance, is the perfect of <i>vac</i>, third person singular. When a form can be read more than one way, the most common reading is taken unless a neighbouring word it agrees with points elsewhere, and the word's panel shows the alternatives.</p>
 <p>Forms the corpus lacks went to the Sanskrit Heritage analyser, which generates word forms from the rules of Pāṇini's grammar. Compounds are split into parts that are themselves attested words. One adjustment was made afterwards: where the corpus uses a form far more often as an indeclinable, such as <i>api</i>, <i>iti</i> or <i>tatra</i>, the page shows the indeclinable.</p>
@@ -59,7 +59,7 @@ ${prow('lexicon', 'one analysis in the corpus')}${prow('lexicon (ambiguous)', 't
 </table>
 
 <h2>4. The translation</h2>
-<p>The English is Pargiter's 1904 translation, shown after the verses each paragraph covers. It was made from the printed text of his day, so it occasionally differs from ours. His footnote marks are kept, but not the notes themselves.</p>
+<p>The English is Pargiter's 1904 translation, shown after the verses each paragraph covers. It was made from the printed text of his day, so it occasionally differs from this text. His footnote marks are kept, but not the notes themselves.</p>
 
 <h2>5. In progress</h2>
 <p>Milestones currently in process, to be implemented at a future date:</p>

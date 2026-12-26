@@ -22,7 +22,7 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 // Everything that names this text is in BOOKS above, the CONFIG below and the page text further down. A page can switch a feature off,
 // or change a setting, before the app loads:  window.RCE_CONFIG = { features: { search: false } }
 const CONFIG = Object.assign({
-  chapterNote: 'The verse numbers are this project’s own: where the editions group the lines differently, the grammar decides. <a href="#about-numbering">Why</a>',
+  chapterNote: 'The verse numbering follows the grammar where the editions group the lines differently. <a href="#about-numbering">Why</a>',
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
   features: {}
@@ -426,7 +426,7 @@ ROOT.innerHTML = `
   </section>
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
-    <p>This text was established by comparing seven printed editions line by line, from the popular Durgāsaptaśatī printings to the Baroda critical edition of the Mārkaṇḍeya Purāṇa, going back to the printed page wherever they disagreed. It agrees closely with the nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in the Calcutta or Bombay edition. The verse numbers are our own; where the editions group lines differently, the grammar decides, so that each verse holds a complete sentence. <a href="#about-numbering">Why our numbering differs</a>.</p>
+    <p>This text was established by comparing seven printed editions line by line, from the popular Durgāsaptaśatī printings to the Baroda critical edition of the Mārkaṇḍeya Purāṇa, going back to the printed page wherever they disagreed. It agrees closely with the nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in the Calcutta or Bombay edition. The verse numbering follows the grammar: where the editions group lines differently, each verse here holds a complete sentence. <a href="#about-numbering">Why the numbering differs</a>.</p>
     <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's, from 1904.</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
