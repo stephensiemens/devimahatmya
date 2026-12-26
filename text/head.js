@@ -25,6 +25,7 @@ const CONFIG = Object.assign({
   chapterNote: 'The verse numbering follows the grammar where the editions group the lines differently. <a href="#about-numbering">Why</a>',
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
+  splitHint: () => `<b>Sandhi split.</b> Under each line stand its words one by one, each in the form it has on its own, before a pause (<span lang="sa">${st.script === 'dev' ? 'ततः, पुनः, कश्चित्' : 'tataḥ, punaḥ, kaścit'}</span>). The parts of a compound are joined by hyphens. Click any word for its grammar and meaning; choose <b>Merged</b> to see only the lines.`,
   translations: [                     // the English translations, all public domain: the first is in the book file, the others in FILE.tr
     { key: 'pargiter', label: 'PARGITER (1904)', name: 'Pargiter (1904)' },
     { key: 'dutt', label: 'DUTT (1896)', name: 'Dutt (1896)' },
@@ -133,6 +134,11 @@ h1.wp-block-post-title { display: none !important; }
 #rce .tabs { display: flex; gap: 4px; background: var(--field); border-radius: 10px; padding: 3px; }
 #rce .tabs button { background: transparent; border: 0; border-radius: 8px; padding: 5px 13px; cursor: pointer; color: var(--soft); min-width: 38px; }
 #rce .tabs button[aria-pressed="true"] { background: #fff; color: var(--green); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#rce .tabs .tl { align-self: center; padding: 0 3px 0 8px; font-size: 12px; color: var(--soft); white-space: nowrap; }
+#rce .sandhiT button { padding: 5px 9px; min-width: 0; }
+#rce .viewhint { margin: 2px 0 18px; padding: 9px 13px; background: var(--field); border-radius: 10px; font-size: 13.5px; line-height: 1.5; color: var(--soft); max-width: 760px; }
+#rce .viewhint b { color: var(--ink); font-weight: 600; }
+#rce .viewhint [lang="sa"] { font-family: var(--skt); color: var(--green-ink); }
 #rce .tgl { background: var(--field); border: 0; border-radius: 8px; padding: 8px 14px; min-height: 38px; cursor: pointer; color: var(--ink); }
 #rce .tgl:hover { background: #ece6d8; }
 #rce .tgl[aria-pressed="true"] { background: var(--green); color: #fff; }
@@ -338,6 +344,7 @@ h1.wp-block-post-title { display: none !important; }
   #rce .bar .book { max-width: 10.5em; }
   #rce .find .q { width: 8.5em; }
   #rce .tgl { padding: 8px 11px; }
+  #rce .sandhiT .tl { display: none; }
 }
 @media (max-width: 900px) {
   #rce .hero h1 { font-size: 60px; }
@@ -448,12 +455,12 @@ ROOT.innerHTML = `
     <select class="edsel" aria-label="Which text to read" title="Read the established text, or any one of the seven editions"></select>
     <form class="find" role="search"><input type="search" class="q" placeholder="Verse or word" aria-label="Go to a verse, or look up a word"></form>
     <span class="grow"></span>
-    <button class="tgl splitT" aria-pressed="false" title="Show the words of each line separately, with the sandhi undone">Split sandhi</button>
+    <div class="tabs sandhiT" role="group" aria-label="Sandhi: the line as printed, or its words one by one"><span class="tl">Sandhi</span><button data-sn="0" title="Merged: the line as printed, its words joined by sandhi">Merged</button><button data-sn="1" title="Split: under each line, its words one by one">Split</button></div>
     <button class="tgl wordsT" aria-pressed="false" title="Show each word's dictionary form, grammar and meaning under its verse">Show parsing</button>
     <button class="tgl trT" aria-pressed="false" title="Show an English translation after the verses it covers">Translation</button>
     <select class="trsel" aria-label="Which translation" title="Pargiter (1904), Dutt (1896) or Wortham (1885)" hidden></select>
     <div class="tabs" role="group" aria-label="Script: Devanāgarī or roman letters"><button data-sc="dev" lang="sa" title="Show the text in Devanāgarī">अ</button><button data-sc="iast" title="Show the text in roman letters (IAST)">a</button></div>
-    <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to undo the sandhi itself, use Split sandhi.">Word spacing</button></div>
+    <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to undo the sandhi itself, choose Sandhi: Split.">Word spacing</button></div>
   </div>
   <p class="qmsg" hidden></p>
   <div class="printui" aria-label="Vocabulary lists">
