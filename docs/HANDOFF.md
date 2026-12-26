@@ -8,6 +8,8 @@
 - the earlier relay folder `devimahatmya/` in `stephensiemens/ramayana` (branch `devimahatmya-v2`) is superseded.
 
 
+**Update, 25 Dec 19:17: v7 live** (Media 443, sha `1384e126…`, fallback v6). The text is now described plainly as "thirteen chapters of the Mārkaṇḍeya Purāṇa", at Stephen's request to keep the wording secular, not devotional. The Documentation now opens with one summary paragraph instead of the "In brief" list.
+
 **Update, 25 Dec 19:12: v6 live.**
 - Program `dm-app-v6.txt` is Media 441, sha `bc2f1c5e…`. Data are still v2. v5 is the fallback.
 - Under every chapter heading the page now carries a note on the verse numbering, linked to Documentation 2.3 ("The numbering, and why it is our own").
