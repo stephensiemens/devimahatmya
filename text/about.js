@@ -5,7 +5,7 @@ function aboutHTML() {
   const hrow = (k, label) => `<tr><td>${label}</td><td>${n(H[k])}</td></tr>`;
   return `<a class="back" href="#">‹ Chapters</a>
 <h1>Documentation</h1>
-<p class="sub">How this text and its word analysis were made. Devī Māhātmya (Mārkaṇḍeya Purāṇa, the thirteen chapters in praise of the Goddess). State of ${S.date || ''}.</p>
+<p class="sub">How this text and its word analysis were made. Devī Māhātmya (thirteen chapters of the Mārkaṇḍeya Purāṇa). State of ${S.date || ''}.</p>
 
 <h2>In brief</h2>
 <ol class="brief">

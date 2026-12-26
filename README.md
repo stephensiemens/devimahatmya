@@ -1,6 +1,6 @@
 # Devī Māhātmya
 
-The established text of the Devī Māhātmya (Mārkaṇḍeya Purāṇa, the thirteen chapters in praise of the Goddess), with an analysis of every word, as published at **[stephensiemens.com/devimahatmya](https://stephensiemens.com/devimahatmya/)**. The page runs on the shared reading program [stephensiemens/sanskrit-reader](https://github.com/stephensiemens/sanskrit-reader), pinned by commit in `reader.json`.
+The established text of the Devī Māhātmya (thirteen chapters of the Mārkaṇḍeya Purāṇa), with an analysis of every word, as published at **[stephensiemens.com/devimahatmya](https://stephensiemens.com/devimahatmya/)**. The page runs on the shared reading program [stephensiemens/sanskrit-reader](https://github.com/stephensiemens/sanskrit-reader), pinned by commit in `reader.json`.
 
 ## Layout
 
