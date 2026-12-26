@@ -34,7 +34,7 @@ function aboutHTML() {
 <ul>
 <li><b>DCS</b>: O. Hellwig, <i>The Digital Corpus of Sanskrit</i>, used under CC BY 4.0. It supplies ${n(306810)} analysed word forms from many texts. It has analysed only the first fifteen verses of the Devī Māhātmya itself.</li>
 <li><b>Heritage</b>: G. Huet, <i>The Sanskrit Heritage Site</i> (INRIA), segmenter and morphological analyser, run offline.</li>
-<li><b>Monier-Williams</b>: M. Monier-Williams, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899 (the Cologne digital edition).</li>
+<li><b>Monier-Williams</b>: M. Monier-Williams, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899, in the digitization of the Cologne Digital Sanskrit Dictionaries (Cologne University, sanskrit-lexicon.uni-koeln.de), used under CC BY-SA 4.0. The dictionary material on this site is shared under the same licence.</li>
 <li><b>Pargiter</b>: F. E. Pargiter, <i>The Mārkaṇḍeya Purāṇa, translated with notes</i>, Calcutta, 1904. It is in the public domain.</li>
 </ul>
 <p>Everything shown is held on this site. The page asks no outside service for anything.</p>
@@ -44,10 +44,11 @@ function aboutHTML() {
 <p>Each edition was transcribed diplomatically: every line as its page prints it, misprints recorded, not corrected. The seven transcriptions were aligned line by line. Where one or two editions differed from the rest, the place was read again on the printed page, so that a difference between the editions is a difference in the books and not in the typing.</p>
 <p>Baroda was read twice from its pages by two readers, and every disagreement was settled on the image. The reading was checked against the edition's own index of verse quarters. In December 2026 a machine reading (OCR) of the same scan was compared with it: the two agree on 1,230 of 1,286 lines. 55 of the other 56 were looked at on the image (the last differs only in punctuation), and none showed an error in the first reading.</p>
 <h3>2.2 The wording</h3>
-<p>Where the editions differ in wording, the text keeps the reading of Gita Press. It is the text most widely used for recitation, and in the project's checks it proved accurately printed: one misprint was found in ${n(1354)} lines. That misprint is corrected here (2.40 <i>udagrākhyo</i>, which the other six print, for <i>udgrākhyo</i>). No line is added or left out. The speaker lines (<i>ṛṣir uvāca</i> and the like) are given plainly, without the bīja syllables some printings set before them.</p>
-<h3>2.3 The numbering</h3>
+<p>Nearly all of the text stands in the public-domain editions: of its ${n(S.pd && S.pd.lines)} lines of verse, ${n(S.pd && S.pd.cal_or_bom)} have the same words, spelling aside, as Calcutta (1862) or Bombay (1889–90), and ${n(S.pd && S.pd.both)} as both. Where the editions differ in wording, the text keeps the reading of Gita Press. It is the text most widely used for recitation, and in the project's checks it proved accurately printed: one misprint was found in ${n(1354)} lines. That misprint is corrected here (2.40 <i>udagrākhyo</i>, which the other six print, for <i>udgrākhyo</i>). No line is added or left out. The speaker lines (<i>ṛṣir uvāca</i> and the like) are given plainly, without the bīja syllables some printings set before them.</p>
+<h3 id="doc-numbering">2.3 The numbering, and why it is our own</h3>
 <p>The verse numbers are the project's own: 578 verses (chapters 1 to 13: 78, 68, 41, 36, 76, 20, 25, 61, 39, 28, 50, 38, 18). A verse is normally two half-verses, or four quarter-verses in the long metres.</p>
 <p>The editions disagree where a stretch has an odd number of lines. Gita Press, for example, prints 42 verses of a single line, and about half of them cut a sentence in two. Here the grammar decides: a verse holds a whole sentence, list or speech, and does not break off a sentence that runs on into the next. 428 of the 578 verses are exactly Gita Press's; the other 150 are regrouped. Baroda's numbers were consulted but not followed: from 4.32, 8.55 and 11.23 they run one ahead of ours.</p>
+<p>A reference such as 5.12 on this site therefore means this project's chapter 5, verse 12. In 428 verses it is also Gita Press's number; elsewhere it may not be. A concordance of our numbers with Gita Press's and Baroda's is kept in the project's archive.</p>
 <h3>2.4 Spacing</h3>
 <p>The Devanāgarī is spaced as Gita Press prints it. The roman letters can be read two ways: <b>as printed</b>, spaced like the Devanāgarī, or with the <b>words divided</b> wherever the sandhi lets them stand apart (<i>kathyate 'ṣṭamaḥ</i>, <i>tad utpattiṃ</i>), as Kālī prints the roman text, with 25 divisions added by hand where his edition leaves a join unmarked. Neither way undoes the sandhi itself; that is what "Split sandhi" does (3.1).</p>
 <p>In the long metres a word sometimes runs across the boundary of two quarter-verses. Gita Press cuts it at the syllable (<i>doṣai</i> | <i>rna jñāyase</i>). The divided roman text writes the carried consonant at the end of the first line (<i>doṣair</i> | <i>na jñāyase</i>), and hyphenates a compound that is cut (<i>paripūrṇacandra-</i> | <i>bimbānukāri</i>). There are ${n(S.seams)} such places.</p>
@@ -90,7 +91,8 @@ ${hrow('lexicon', 'a single analysis in the corpus')}${hrow('lexicon (ambiguous)
 <li>roman text as printed or with words divided;</li>
 <li>the long-metre seams set as in the established text;</li>
 <li>every line tested by the rules of sandhi;</li>
-<li>${n(S.corrected)} analyses corrected.</li>
+<li>${n(S.corrected)} analyses corrected;</li>
+<li>a note on the verse numbering under each chapter heading, and the count of lines the public-domain editions print (2.2).</li>
 </ul>`;
 }
 function showAbout() {

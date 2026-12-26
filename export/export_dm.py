@@ -479,7 +479,12 @@ print(f'lines {len(lines)}; words {len(words)} ({cpd_n} compounds split into mem
       f'grey {dict(grey)}; lines with notes {len(notes)}; edition rows {len(eds_rows)}; Pargiter paragraphs {len(par)}')
 print('glosses:', collections.Counter(L[10] for L in lemmas))
 print('problems:', len(problems), problems[:8])
-json.dump(dict(proof=dict(ok=proof_ok, fail=proof_fail, seam=proof_skip), how=dict(collections.Counter(r[10] for r in review)),
+# lines whose words (spelling aside, as in the master's *_reading columns) are printed by a public-domain edition we hold
+_v = M[M['class'] == 'verse']
+_ag = lambda r, s_: bool(r[f'{s_}_verse']) and not r[f'{s_}_reading']
+PD = dict(lines=len(_v), cal_or_bom=int(sum(_ag(r, 'CAL') or _ag(r, 'BOM') for _, r in _v.iterrows())),
+          both=int(sum(_ag(r, 'CAL') and _ag(r, 'BOM') for _, r in _v.iterrows())))
+json.dump(dict(pd=PD, proof=dict(ok=proof_ok, fail=proof_fail, seam=proof_skip), how=dict(collections.Counter(r[10] for r in review)),
                corrected=sum(1 for r in review if r[10] == 'corrected by the project'), checked=sum(1 for r in review if r[10] == 'checked by hand'),
                seams=len(SEAMS), seam_words=sum(1 for r in review if r[10].startswith('seam')), rules=len(rule_log), review_rows=len(review), lines=len(lines), words=len(words), compounds=cpd_n, lemmas=len(lemmas), mw=len(mw), grey=dict(grey),
                notes=len(notes), eds_rows=len(eds_rows), pargiter=len(par),

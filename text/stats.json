@@ -1,4 +1,9 @@
 {
+ "pd": {
+  "lines": 1226,
+  "cal_or_bom": 1204,
+  "both": 1016
+ },
  "proof": {
   "ok": 1247,
   "fail": 0,

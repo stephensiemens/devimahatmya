@@ -32,7 +32,7 @@ The project's archive is not in this repository: the editions' transcriptions, t
    - `sw(N, N-1)`.
    Then read the public page.
 
-`up` reads the file from GitHub's public raw address, so it needs this repository to be public. While it is private, release through the relay folder `devimahatmya/site/` of `stephensiemens/ramayana`, as v2–v5 were.
+`up` reads the file from GitHub's public raw address (this repository is public since 25 December 2026; v2–v5 were released through the relay folder `devimahatmya/site/` of `stephensiemens/ramayana`).
 
 ## Sources and licences
 

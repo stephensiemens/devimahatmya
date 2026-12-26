@@ -22,6 +22,7 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 // Everything that names this text is in BOOKS above, the CONFIG below and the page text further down. A page can switch a feature off,
 // or change a setting, before the app loads:  window.RCE_CONFIG = { features: { search: false } }
 const CONFIG = Object.assign({
+  chapterNote: 'The verse numbers are this project’s own: where the editions group the lines differently, the grammar decides. <a href="#about-numbering">Why</a>',
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
   features: {}
@@ -143,6 +144,8 @@ h1.wp-block-post-title { display: none !important; }
 #rce .head { margin: 6px 0 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 #rce .head h2 { font: 500 21px/1.3 var(--sans); color: var(--ink); margin: 0; letter-spacing: 0; }
 #rce .head span { font-size: 13.5px; color: var(--soft); }
+#rce .chnote { margin: -14px 0 22px; font-size: 13.5px; color: var(--soft); }
+#rce .chnote a { color: var(--green); }
 #rce .notice { font-size: 14px; line-height: 1.55; color: var(--soft); background: var(--wash); border-radius: 8px; padding: 10px 14px; margin: -8px 0 24px; }
 #rce .notice .mark { background: #efe9db; border-radius: 3px; padding: 1px 6px; color: var(--text); }
 #rce .verse { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 0 14px; margin: 0 0 18px; scroll-margin-top: 130px; }
@@ -423,7 +426,7 @@ ROOT.innerHTML = `
   </section>
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
-    <p>This text was established by cross-checking seven printed editions line by line, from the popular Durgāsaptaśatī printings to the critical edition of the Mārkaṇḍeya Purāṇa (Baroda, 2011); wherever one or two editions stood apart, the printed page was checked again. The verse numbering is the project's own, 578 verses: where the editions group the lines differently, the grammar of the Sanskrit decides, so that a verse does not cut off a sentence that runs on into the next. The text is shown in Devanāgarī and in roman letters with the words divided.</p>
+    <p>This text was established by cross-checking seven printed editions line by line, from the popular Durgāsaptaśatī printings to the critical edition of the Mārkaṇḍeya Purāṇa (Baroda, 2011); wherever one or two editions stood apart, the printed page was checked again. Of its 1,226 lines of verse, 1,204 have the same words, spelling aside, as one of the two nineteenth-century editions now in the public domain (Calcutta, 1862; Bombay, 1889–90). The verse numbering is the project's own, 578 verses. The editions group some lines differently (Gita Press prints 42 verses of a single line, about half of which cut a sentence in two); here the grammar of the Sanskrit decides, so that a verse does not break off a sentence that runs on into the next. Our numbers therefore differ from Gita Press's in 150 verses (<a href="#about-numbering">why</a>). The text is shown in Devanāgarī and in roman letters.</p>
     <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's (1904).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
@@ -493,7 +496,7 @@ ROOT.innerHTML = `
 <div class="about" hidden></div>
 <div class="search" hidden></div>
 <div class="credits" hidden>
-  <p>Text established from seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams · translation: F. E. Pargiter (1904) · <a href="#about">Documentation</a></p>
+  <p>Text established from seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams (Cologne Digital Sanskrit Dictionaries, CC BY-SA 4.0) · translation: F. E. Pargiter (1904) · <a href="#about">Documentation</a></p>
 </div>`;
 const $ = s => ROOT.querySelector(s);
 
