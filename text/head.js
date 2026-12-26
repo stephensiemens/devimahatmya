@@ -199,7 +199,7 @@ h1.wp-block-post-title { display: none !important; }
 #rce a.occ:hover { background: var(--wash); }
 #rce a.occ span { font-size: 12.5px; color: var(--green); min-width: 3.6em; font-variant-numeric: tabular-nums; }
 #rce a.occ em { font: 400 16px/1.4 var(--skt); font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#rce .ln { font-family: var(--skt); font-size: 24px; line-height: 1.7; color: var(--ink); padding-left: 1.1em; text-indent: -1.1em; }
+#rce .ln { font-family: var(--skt); font-size: 24px; line-height: 1.7; color: var(--ink); padding-left: 1.1em; text-indent: -1.1em; text-wrap: balance; overflow-wrap: break-word; }
 #rce .ln.f1, #rce .ln.f2 { background: #f6f2e8; border-radius: 4px; margin-left: -8px; padding-left: calc(1.1em + 8px); padding-right: 8px; width: fit-content; max-width: calc(100% + 8px); }
 #rce .verse.hit .ln { background: #eef4f1; border-radius: 4px; margin-left: -8px; padding-left: calc(1.1em + 8px); }
 #rce .iast .ln { font-size: 20px; }
@@ -375,7 +375,7 @@ h1.wp-block-post-title { display: none !important; }
   #rce .close { display: block; position: sticky; top: 0; float: right; }
   #rce .verse { grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 10px; }
   #rce .snav { padding-left: 0; }
-  #rce .ln { font-size: 20px; line-height: 1.5; margin-bottom: .35em; text-wrap: balance; overflow-wrap: break-word; }
+  #rce .ln { font-size: 20px; line-height: 1.5; margin-bottom: .35em; }
   #rce .iast .ln { font-size: 17.5px; }
   #rce .vn, #rce button.vn { padding-top: 5px; }
 }
