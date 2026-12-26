@@ -7,6 +7,16 @@
 - `stephensiemens/sanskrit-reader` holds the shared program (pinned tag in `reader.json`);
 - the earlier relay folder `devimahatmya/` in `stephensiemens/ramayana` (branch `devimahatmya-v2`) is superseded.
 
+
+**Update, 25 Dec 19:12: v6 live.**
+- Program `dm-app-v6.txt` is Media 441, sha `bc2f1c5e…`. Data are still v2. v5 is the fallback.
+- Under every chapter heading the page now carries a note on the verse numbering, linked to Documentation 2.3 ("The numbering, and why it is our own").
+- The home page and Documentation 2.2 now count the lines the public-domain editions print: 1,204 of 1,226 verse lines have the same words, spelling aside, as Calcutta 1862 or Bombay 1889–90, and 1,016 as both. The exporter computes these figures (`stats.pd`).
+- Monier-Williams is now credited to the Cologne Digital Sanskrit Dictionaries (CC BY-SA 4.0).
+- The reader is at 1.1.0 (commit 9200406), which adds `CONFIG.chapterNote` and `#about-<id>` links.
+- This repository has been **public** since 25 Dec. v6 was the first release fetched from it; the helpers were loaded from `sanskrit-reader/release/release_helpers.js`.
+- The 22 verse lines whose words neither public-domain edition prints are listed by `CAL_reading`/`BOM_reading` in 08's master. Adopting a public-domain reading there would reopen the established text, which is Stephen's decision.
+
 ## 1. What is live
 
 **https://stephensiemens.com/devimahatmya/** (WordPress page **424**) shows the project's established text:
