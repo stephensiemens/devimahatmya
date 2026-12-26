@@ -38,7 +38,7 @@ const FEAT = Object.assign({
   translation: true   // Pargiter's English translation (1904), paragraph by paragraph
 }, CONFIG.features || {});
 FEAT.concordance = false;   // one book: counts across books mean nothing here
-const VER = /*VERSIONS*/{ words: 1, dict: 1, eds: 1, changes: 1, senses: 1, index: 1, alltext: 1 };
+const VER = /*VERSIONS*/{ words: 1, dict: 1, eds: 1, changes: 1, senses: 1, index: 1, alltext: 1, mwfull: 1 };
 const FILE = {
   words: b => `dm-book${b}-v${VER.words}.txt?v=${VER.words}`,
   dict: b => `dm-book${b}-dict-v${VER.dict || VER.words}.txt?v=${VER.dict || VER.words}`,
@@ -47,7 +47,8 @@ const FILE = {
   senses: b => `dm-book${b}-senses-v${VER.senses}.txt?v=${VER.senses}`,       // none yet
   eds: b => `dm-book${b}-eds-v${VER.eds}.txt?v=${VER.eds}`,                   // the seven editions, line by line (not published)
   index: () => `dm-index-v${VER.index}.txt?v=${VER.index}`,
-  alltext: () => `dm-alltext-v${VER.alltext}.txt?v=${VER.alltext}` };
+  alltext: () => `dm-alltext-v${VER.alltext}.txt?v=${VER.alltext}`,
+  mwfull: () => `dm-mwfull-v${VER.mwfull}.txt?v=${VER.mwfull}` };   // the Monier-Williams entries the dictionary file shortens, in full
 const fmt = n => n.toLocaleString('en-US');
 const TOTAL = BOOKS.reduce((s, b) => s + b[4], 0);
 
@@ -208,6 +209,8 @@ h1.wp-block-post-title { display: none !important; }
 #rce details.mw { font-size: 14px; line-height: 1.55; margin: 6px 0; color: var(--text); }
 #rce details.mw summary { cursor: pointer; }
 #rce details.mw summary u { text-decoration: none; color: var(--green); }
+#rce details.mw button.mwfull { font: 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+#rce details.mw button.mwfull:disabled { color: var(--faint); text-decoration: none; cursor: default; }
 #rce table.par { border-collapse: collapse; font-size: 14px; margin: 4px 0 0; width: auto; border: 0; }
 #rce table.par td, #rce table.par th { border: 1px solid var(--rule); padding: 3px 8px; text-align: left; font-weight: 400; background: none; }
 #rce table.par td { font-family: var(--skt); font-size: 15.5px; color: var(--ink); }

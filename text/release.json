@@ -1,5 +1,5 @@
 {
- "app": 28,
+ "app": 29,
  "words": 2,
  "dict": 2,
  "eds": 1,
@@ -7,6 +7,7 @@
  "senses": 1,
  "index": 2,
  "alltext": 2,
- "date": "25 December 2026",
- "note": "Version numbers of the page's program and data files. Raise a number when its file changes."
+ "date": "26 December 2026",
+ "note": "Version numbers of the page's program and data files. Raise a number when its file changes.",
+ "mwfull": 1
 }
