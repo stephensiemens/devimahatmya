@@ -70,11 +70,12 @@ ${hrow('lexicon', 'a single analysis in the corpus')}${hrow('lexicon (ambiguous)
 <h2>5. Responsibility</h2>
 <p>Stephen Siemens directs the project and makes its editorial decisions. The transcriptions, comparisons, word analyses and this documentation were made by Claude, an AI model by Anthropic, working under his direction. They have not been checked by a scholar. Every decision is recorded with its basis in the project's archive, so that it can be verified against the printed editions.</p>
 
-<h2>6. Open work</h2>
+<h2>6. Work in progress</h2>
+<p>These steps are under way and will be added in later releases:</p>
 <ul>
-<li>Analyse the words at the long-metre seams as single words, and test those lines.</li>
-<li>Check the word analysis word by word. Each correction is recorded in a table and the analysis is rebuilt from it.</li>
-<li>Choose each meaning for its sense in this text.</li>
+<li>analysing the words that run across two quarter-verses in the long metres as single words, and testing those lines;</li>
+<li>checking the word analysis word by word, with each correction recorded and the analysis rebuilt from it;</li>
+<li>choosing each meaning for its sense in this text.</li>
 </ul>`;
 }
 function showAbout() {
