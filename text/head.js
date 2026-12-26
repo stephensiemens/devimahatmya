@@ -33,7 +33,12 @@ const CONFIG = Object.assign({
   glossLabels: {                      // where the short meaning beside a word comes from (reader 1.7.0)
     m: ['Monier-Williams', 'The sense in Monier-Williams that fits this word in this text (not always its first)'],
     f: ['Monier-Williams’ first sense', 'The first sense Monier-Williams gives'] },
-  uncText: { c: 'Least certain: this compound was divided into its parts automatically, from a list of attested words.' },
+  uncText: {                          // notes in the word panel (reader 1.7.0, 1.8.0)
+    c: 'Least certain: this compound was divided into its parts automatically, from a list of attested words.',
+    fixed: 'Corrected by the project, where the automatic analysis was wrong.',
+    cpd: 'Divided into its parts automatically, from a list of attested words.',
+    cpdHeritage: 'Divided by the Sanskrit Heritage engine.',
+    cpdFixed: 'Division corrected by the project.' },
   translations: [                     // the English translations, all public domain: the first is in the book file, the others in FILE.tr
     { key: 'pargiter', label: 'PARGITER (1904)', name: 'Pargiter (1904)' },
     { key: 'dutt', label: 'DUTT (1896)', name: 'Dutt (1896)' },
