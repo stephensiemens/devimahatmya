@@ -7,16 +7,7 @@ function aboutHTML() {
 <h1>Documentation</h1>
 <p class="sub">How this text and its word analysis were made. Devī Māhātmya (thirteen chapters of the Mārkaṇḍeya Purāṇa). State of ${S.date || ''}.</p>
 
-<h2>In brief</h2>
-<ol class="brief">
-<li><b>Transcribe.</b> Seven printed editions were typed from their pages, letter for letter, misprints included.</li>
-<li><b>Compare.</b> The seven were set side by side, half-verse by half-verse. Wherever one or two of them stood apart, the printed page was read again.</li>
-<li><b>Establish.</b> One reading text was settled from the comparison, with the project's own verse numbering, in which the grammar of the Sanskrit decides how lines group into verses.</li>
-<li><b>Separate the words.</b> The sandhi that joins Sanskrit words in writing was undone by its own rules. Every separation was proven by joining the words again and getting back the printed letters.</li>
-<li><b>Identify each word.</b> Each separated form was looked up among word forms that scholars have already analysed, which gives its dictionary form and grammar.</li>
-<li><b>Give its meaning.</b> The dictionary form leads to its entry in Monier-Williams's dictionary.</li>
-<li><b>Check.</b> What the page shows is tested again by the rules of sandhi. What could not be confirmed is shown in <span class="uncx">grey</span>, and corrections are recorded.</li>
-</ol>
+<p class="lead">Seven printed editions were transcribed from their pages, letter for letter, and compared half-verse by half-verse; wherever one or two of them stood apart, the page was read again. From that comparison one reading text was settled, with the project's own verse numbering, in which the grammar of the Sanskrit decides how the lines group into verses. Its words were then separated by undoing the sandhi that joins them in writing, and each separation was proven by joining the words again and recovering the printed letters. Each separated form was identified by looking it up among word forms that scholars have already analysed, which gives its dictionary form and grammar; the dictionary form leads to its entry in Monier-Williams. Last, everything the page shows was tested once more by the rules of sandhi. What could not be confirmed is shown in <span class="uncx">grey</span>, and every correction is recorded.</p>
 
 <h2>1. Sources</h2>
 <h3>1.1 The seven editions</h3>
