@@ -186,7 +186,7 @@ for _, r in est.iterrows():
     lines.append([ref, ch, vn, letter, d, r['text'], 0, r['uid']])
 
 # ---------------------------------------------------------------- long-metre seams (25 Dec 2026)
-# Where a word runs across the boundary of two pādas, the established text (08/make_established_text.py, SEAMS; Stephen's
+# Where a word runs across the boundary of two pādas, the established text (08/make_established_text.py, SEAMS; the project's
 # ruling of 19 Sep 2026) writes a consonant carried over by sandhi at the end of the first line (doṣair / na jñāyase) and
 # hyphenates a compound or word that is cut (paripūrṇacandra- / bimbānukāri). The master's text column keeps Gita Press's
 # raw cut (doṣai / rna); the roman lines here follow the established text. Gita Press's Devanāgarī is unchanged.
@@ -262,8 +262,8 @@ def site_rule(r):
 # The analysis is automatic. Every word is listed in OUT/word_review.csv; a reader marks a word checked (ok = x) or fills the
 # *_fix columns, and the filled sheet is passed back as CORR=<path>. A row applies only if its form still matches the word at
 # that place (uid + n), so a sheet made from an older build cannot misplace a correction; misses are printed.
-# Several sheets may be given, separated by commas; a later sheet wins. A row whose `by` column is "Claude" is a correction
-# made by the project's AI (shown as "corrected by the project"); any other row is a reader's check ("checked by hand").
+# Several sheets may be given, separated by commas; a later sheet wins. A row whose `by` column is "project" is a correction
+# made by the project (shown as "corrected by the project"); any other row is a reader's check ("checked by hand").
 CORR = {}
 for corr_path in [x for x in os.environ.get('CORR', '').split(',') if x.strip()]:
     for c in csv.DictReader(open(corr_path.strip(), encoding='utf-8-sig')):
@@ -328,7 +328,7 @@ for uid, g in P.groupby('uid', sort=False):
             if fx['lemma']: r['mw_key'] = ''; r['meaning_dcs'] = ''
             if fx['members']: r['class'] = 'compound'
             if fx['lemma'] and not fx['members']: r['class'] = 'word' if r['class'] == 'compound' and '+' not in r['members'] else r['class']
-            r['status'] = 'fixed' if cc[4].lower() == 'claude' else 'checked'; r['alt_analysis'] = ''
+            r['status'] = 'fixed' if cc[4].lower() in ('project', 'claude') else 'checked'; r['alt_analysis'] = ''
             corr_used += 1
         same_token = n + 1 < len(spans) and spans[n + 1][0] == e      # the next word starts in the same printed word
         F = feat(r['feats'])
@@ -452,7 +452,7 @@ book = dict(book=1, name='Devī Māhātmya', nameDev='देवीमाहा�
 mw = {e: mw_record(e) for L in lemmas for e in L[4] if mw_record(e)}
 open(f'{OUT}/dm-book1-v{V}.txt', 'w', encoding='utf-8').write(HDR + json.dumps(book, ensure_ascii=False, separators=(',', ':')))
 open(f'{OUT}/dm-book1-dict-v{V}.txt', 'w', encoding='utf-8').write(HDR + json.dumps(dict(mw=mw, par={}), ensure_ascii=False, separators=(',', ':')))
-# The editions' texts belong to their publishers (Stephen, 25 Dec 2026: "let's not publish Gita Press, et al"): the eds file
+# The editions' texts belong to their publishers: the eds file
 # is written only on request (EDS=1) and is not published; the book file carries no notes naming the editions.
 if os.environ.get('EDS') == '1':
     open(f'{OUT}/dm-book1-eds-v{V}.txt', 'w', encoding='utf-8').write(HDR + json.dumps(dict(sig=SIG, names=NAMES, rows=eds_rows), ensure_ascii=False, separators=(',', ':')))

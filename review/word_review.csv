@@ -340,7 +340,7 @@
 570,1.26b,4,na,na,PART,,,,the dental nasal,site rule (indeclinable),,na NOUN Case=Nom|Gender=Masc|Number=Sing,,,,,,,,,
 570,1.26b,5,manaḥ,manas,NOUN,Case=Nom|Gender=Neut|Number=Sing,,,"mind, intellect, intelligence, understanding, perception, sense",lexicon (ambiguous),,manas NOUN Case=Acc|Gender=Neut|Number=Sing (872),,,,,,,,,
 570,1.26b,6,teṣu,tad,PRON,Case=Loc|Gender=Masc|Number=Plur,,,"he f. she n. it, that, this",lexicon (ambiguous),,tad PRON Case=Loc|Gender=Neut|Number=Plur (350),,,,,,,,,
-570,1.26b,7,aprītiṣu,aprīti,NOUN,Case=Loc|Gender=Fem|Number=Plur,,,"dislike, aversion, enmity",corrected by the project,,,,,aprīti,NOUN,Case=Loc|Gender=Fem|Number=Plur,-,-,"one word (MW aprīti, dislike); the automatic division ap+rīti+ṣu cannot rebuild the letters",Claude
+570,1.26b,7,aprītiṣu,aprīti,NOUN,Case=Loc|Gender=Fem|Number=Plur,,,"dislike, aversion, enmity",corrected by the project,,,,,aprīti,NOUN,Case=Loc|Gender=Fem|Number=Plur,-,-,"one word (MW aprīti, dislike); the automatic division ap+rīti+ṣu cannot rebuild the letters",project
 570,1.26b,8,niṣṭhuram,niṣṭhura,ADJ,Case=Nom|Gender=Neut|Number=Sing,,,"hard, rough, harsh, severe, cruel",lexicon (ambiguous),,niṣṭhura ADJ Case=Acc|Gender=Neut|Number=Sing (9),,,,,,,,,
 580,1.27,1,mārkaṇḍeyaḥ,mārkaṇḍeya,NOUN,Case=Nom|Gender=Masc|Number=Sing,,,cf. g. śubhrādi patr. of an ancient sage,lexicon,,,,,,,,,,,
 580,1.27,2,uvāca,vac,VERB,Tense=Past|Mood=Ind|Person=3|Number=Sing,,,"to speak, say, tell, utter, announce, declare",lexicon,,,,,,,,,,,
@@ -1352,7 +1352,7 @@
 2330,2.30a,5,bhūṣaṇaiḥ,bhūṣaṇa,NOUN,Case=Ins|Gender=Masc|Number=Plur,,,"decorating, adorning",lexicon (ambiguous),,bhūṣaṇa NOUN Case=Ins|Gender=Neut|Number=Plur (74),,,,,,,,,
 2330,2.30a,6,āyudhaiḥ,āyudha,NOUN,Case=Ins|Gender=Masc|Number=Plur,,,a weapon,lexicon (ambiguous),,āyudha NOUN Case=Ins|Gender=Neut|Number=Plur (49),,,,,,,,,
 2330,2.30a,7,tathā,tathā,ADV,,,,"in that manner, so, thus",lexicon,,,,,,,,,,,
-2340,2.30b,1,sammānitā,sammānita,ADJ,Case=Nom|Gender=Fem|Number=Sing,,,"honoured, treated with reverence or respect",corrected by the project,,,,,sammānita,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,participle of sam-√mān (MW sammānita); not a compound sam+mānitā,Claude
+2340,2.30b,1,sammānitā,sammānita,ADJ,Case=Nom|Gender=Fem|Number=Sing,,,"honoured, treated with reverence or respect",corrected by the project,,,,,sammānita,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,participle of sam-√mān (MW sammānita); not a compound sam+mānitā,project
 2340,2.30b,2,nanādoccaiḥ,nanādoccaiḥ,X,,,,,unresolved,yes,,,,,,,,,,
 2340,2.30b,3,sa,tad,PRON,Case=Nom|Gender=Masc|Number=Sing,,,"he f. she n. it, that, this",lexicon (ambiguous),,sa ADV  (15305),,,,,,,,,
 2340,2.30b,4,aṭṭahāsam,aṭṭahāsa,NOUN,Case=Nom|Gender=Neut|Number=Sing,,,a name of Śiva,lexicon (ambiguous),,aṭṭahāsa NOUN Case=Acc|Gender=Masc|Number=Sing (13),,,,,,,,,
@@ -2361,10 +2361,10 @@
 4160,4.6a,4,api,api,PART,,,,work,site rule (indeclinable),,ap NOUN Case=Loc|Gender=Fem|Number=Sing,,,,,,,,,
 4160,4.6a,5,doṣai,doṣai,X,,,,,seam (word across two half-lines; not analysed),yes,,,,,,,,,,
 4170,4.6b,1,rna,rna,X,,,,,seam (word across two half-lines; not analysed),yes,,,,,,,,,,
-4170,4.6b,2,jñāyase,jñā,VERB,Tense=Pres|Mood=Ind|Person=2|Number=Sing,,,"to know, have knowledge, become acquainted with, perceive, apprehend, understand",corrected by the project,,,,,jñā,VERB,Tense=Pres|Mood=Ind|Person=2|Number=Sing,-,-,"passive of √jñā, 'you are known'; not a compound jña+āyase",Claude
+4170,4.6b,2,jñāyase,jñā,VERB,Tense=Pres|Mood=Ind|Person=2|Number=Sing,,,"to know, have knowledge, become acquainted with, perceive, apprehend, understand",corrected by the project,,,,,jñā,VERB,Tense=Pres|Mood=Ind|Person=2|Number=Sing,-,-,"passive of √jñā, 'you are known'; not a compound jña+āyase",project
 4170,4.6b,3,hariharādibhiḥ,ādi,NOUN,Case=Ins|Gender=Masc|Number=Plur,harihara+ādibhiḥ,harihara+ādi,"beginning, commencement",compound division,,,,,,,,,,,
 4170,4.6b,4,api,api,PART,,,,work,site rule (indeclinable),,ap NOUN Case=Loc|Gender=Fem|Number=Sing,,,,,,,,,
-4170,4.6b,5,apārā,apāra,ADJ,Case=Nom|Gender=Fem|Number=Sing,,,not having an opposite shore,corrected by the project,,,,,apāra,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,"a-pāra, 'boundless' (MW apāra); not ap+ārā",Claude
+4170,4.6b,5,apārā,apāra,ADJ,Case=Nom|Gender=Fem|Number=Sing,,,not having an opposite shore,corrected by the project,,,,,apāra,ADJ,Case=Nom|Gender=Fem|Number=Sing,-,-,"a-pāra, 'boundless' (MW apāra); not ap+ārā",project
 4180,4.6c,1,sarvāśrayākhilam,akhila,ADJ,Case=Acc|Gender=Neut|Number=Sing,sarva+āśraya+akhilam,sarva+āśraya+akhila,"without a gap, complete, whole",compound division,,,,,,,,,,,
 4180,4.6c,2,idam,idam,PRON,Case=Nom|Gender=Neut|Number=Sing,,,"ayam, iyam, idam, this, this here, referring to something near the speaker",lexicon (ambiguous),,idam PRON Case=Acc|Gender=Neut|Number=Sing (4981),,,,,,,,,
 4180,4.6c,3,jagat,jagant,NOUN,Case=Nom|Gender=Neut|Number=Sing,,,that which is alive; men and animals; the world,lexicon (ambiguous),,jagant NOUN Case=Acc|Gender=Neut|Number=Sing (70),,,,,,,,,
@@ -2492,7 +2492,7 @@
 4470,4.13d,3,suvipulam,vipula,NOUN,ind,su+vipulam,su+vipula,,Heritage engine (compound),,,,,,,,,,,
 4470,4.13d,4,mahiṣāsurasya,asura,NOUN,Case=Gen|Gender=Masc|Number=Sing,mahiṣa+asurasya,mahiṣa+asura,"spiritual, incorporeal, divine",compound division,,,,,,,,,,,
 4480,4.14a,1,te,tad,PRON,Case=Nom|Gender=Masc|Number=Plur,,,"he f. she n. it, that, this",lexicon (ambiguous),,tvad PRON Case=Gen|Number=Sing (15319),,,,,,,,,
-4480,4.14a,2,sammatā,sammata,ADJ,Case=Nom|Gender=Masc|Number=Plur,,,"thinking together, being of the same opinion, agreed, consented or assented to, concurred ",corrected by the project,,,,sammatāḥ,sammata,ADJ,Case=Nom|Gender=Masc|Number=Plur,-,-,agrees with te (masc. nom. pl.); -āḥ before j- prints -ā; not a compound sam+matā,Claude
+4480,4.14a,2,sammatā,sammata,ADJ,Case=Nom|Gender=Masc|Number=Plur,,,"thinking together, being of the same opinion, agreed, consented or assented to, concurred ",corrected by the project,,,,sammatāḥ,sammata,ADJ,Case=Nom|Gender=Masc|Number=Plur,-,-,agrees with te (masc. nom. pl.); -āḥ before j- prints -ā; not a compound sam+matā,project
 4480,4.14a,3,janapadeṣu,janapada,NOUN,Case=Loc|Gender=Masc|Number=Plur,,,"or pl. a community, nation, people",lexicon,,,,,,,,,,,
 4480,4.14a,4,dhanāni,dhana,NOUN,Case=Nom|Gender=Neut|Number=Plur,,,the prize of a contest or the contest itself,lexicon (ambiguous),,dhana NOUN Case=Acc|Gender=Neut|Number=Plur (91),,,,,,,,,
 4480,4.14a,5,teṣām,tad,PRON,Case=Gen|Gender=Masc|Number=Plur,,,"he f. she n. it, that, this",lexicon,,,,,,,,,,,
@@ -3313,7 +3313,7 @@
 5920,5.36b,2,īśā,īśā,NOUN,Case=Nom|Gender=Fem|Number=Sing,,,"f. faculty, power, dominion",lexicon,,,,,,,,,,,
 5920,5.36b,3,ca,ca,CONJ,,,,"the 20th letter of the alphabet, 1st of the 2nd class of consonants, having the sound of c",lexicon,,,,,,,,,,,
 5920,5.36b,4,suraiḥ,sura,NOUN,Case=Ins|Gender=Masc|Number=Plur,,,"a god, divinity, deity",lexicon,,,,,,,,,,,
-5920,5.36b,5,namasyate,namasya,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,,,"to pay homage, worship, be humble or deferential",corrected by the project,,,,,namasya,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,-,-,"denominative namasya-, 'is bowed to'; not namas+yate",Claude
+5920,5.36b,5,namasyate,namasya,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,,,"to pay homage, worship, be humble or deferential",corrected by the project,,,,,namasya,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,-,-,"denominative namasya-, 'is bowed to'; not namas+yate",project
 5930,5.36c,1,yā,yad,PRON,Case=Nom|Gender=Fem|Number=Sing,,,"who, which, what, whichever, whatever, that",lexicon,,,,,,,,,,,
 5930,5.36c,2,ca,ca,CONJ,,,,"the 20th letter of the alphabet, 1st of the 2nd class of consonants, having the sound of c",lexicon,,,,,,,,,,,
 5930,5.36c,3,smṛtā,smṛ,VERB,Case=Nom|Gender=Fem|Number=Sing|VerbForm=Part,,,"v.l. for √ spṛ, q.v",lexicon,,,,,,,,,,,
@@ -3632,7 +3632,7 @@
 6460,5.61a,2,aśvaratnam,ratna,NOUN,Case=Nom|Gender=Neut|Number=Sing,aśva+ratnam,aśva+ratna,"a gift, present, goods, wealth, riches",compound division,,,,,,,,,,,
 6460,5.61a,3,mama,mad,PRON,Case=Gen|Number=Sing,,,base of the first pers. pron. in the sg. number,lexicon,,,,,,,,,,,
 6460,5.61a,4,amaraiḥ,amara,NOUN,Case=Ins|Gender=Masc|Number=Plur,,,"undying, immortal, imperishable, ŚBr. xiv",lexicon,,,,,,,,,,,
-6470,5.61b,1,uccaiḥśravasasaṃjñam,saṃjñā,ADJ,Case=Acc|Gender=Neut|Number=Sing,uccaiḥśravasa+saṃjñam,uccaiḥśravas+saṃjñā,"to agree together, be of the same opinion, be in harmony with",corrected by the project,,,,,,ADJ,Case=Acc|Gender=Neut|Number=Sing,uccaiḥśravasa+saṃjñam,uccaiḥśravas+saṃjñā,"'named Uccaiḥśravas'; member written as printed (saṃjñam, not sañjñam)",Claude
+6470,5.61b,1,uccaiḥśravasasaṃjñam,saṃjñā,ADJ,Case=Acc|Gender=Neut|Number=Sing,uccaiḥśravasa+saṃjñam,uccaiḥśravas+saṃjñā,"to agree together, be of the same opinion, be in harmony with",corrected by the project,,,,,,ADJ,Case=Acc|Gender=Neut|Number=Sing,uccaiḥśravasa+saṃjñam,uccaiḥśravas+saṃjñā,"'named Uccaiḥśravas'; member written as printed (saṃjñam, not sañjñam)",project
 6470,5.61b,2,tat,tad,PRON,Case=Nom|Gender=Neut|Number=Sing,,,"he f. she n. it, that, this",lexicon (ambiguous),,tad PRON Case=Acc|Gender=Neut|Number=Sing (21803),,,,,,,,,
 6470,5.61b,3,praṇipatya,praṇipat,VERB,VerbForm=Conv,,,"to throw one's self down before, bow respectfully to",lexicon,,,,,,,,,,,
 6470,5.61b,4,samarpitam,samarpay,VERB,Case=Nom|Gender=Neut|Number=Sing|VerbForm=Part,,,to stretch out from; to put into; to shoot (a missile),lexicon,,,,,,,,,,,
@@ -5855,7 +5855,7 @@
 10570,11.4b,3,paramā,parama,ADJ,Case=Nom|Gender=Fem|Number=Sing,,,"most distant, remotest, extreme, last",lexicon,,,,,,,,,,,
 10570,11.4b,4,asi,as,VERB,Tense=Pres|Mood=Ind|Person=3|Number=Sing,,,"to be, live, exist, be present",lexicon (ambiguous),,as VERB Tense=Pres|Mood=Ind|Person=2|Number=Sing (6706),,,,,,,,,
 10570,11.4b,5,māyā,māyā,NOUN,Case=Nom|Gender=Fem|Number=Sing,,,art; wisdom; extraordinary or supernatural power (only in the earlier language),lexicon,,,,,,,,,,,
-10580,11.4c,1,sammohitam,sammohita,ADJ,Case=Nom|Gender=Neut|Number=Sing,,,"stupefied, bewildered, fascinated, enraptured",corrected by the project,,,,,sammohita,ADJ,Case=Nom|Gender=Neut|Number=Sing,-,-,agrees with samastam etat; participle of sam-√muh (MW sammohita),Claude
+10580,11.4c,1,sammohitam,sammohita,ADJ,Case=Nom|Gender=Neut|Number=Sing,,,"stupefied, bewildered, fascinated, enraptured",corrected by the project,,,,,sammohita,ADJ,Case=Nom|Gender=Neut|Number=Sing,-,-,agrees with samastam etat; participle of sam-√muh (MW sammohita),project
 10580,11.4c,2,devi,devī,NOUN,Case=Voc|Gender=Fem|Number=Sing,,,a female deity; goddess; name of nymph beloved by the sun,lexicon,,,,,,,,,,,
 10580,11.4c,3,samastam,samasta,ADJ,Case=Nom|Gender=Neut|Number=Sing,,,"thrown or put together, combined, united, whole, all",lexicon (ambiguous),,samasta ADJ Case=Acc|Gender=Neut|Number=Sing (48),,,,,,,,,
 10580,11.4c,4,etat,etad,PRON,Case=Nom|Gender=Neut|Number=Sing,,,"this, this here, here",lexicon (ambiguous),,etad PRON Case=Acc|Gender=Neut|Number=Sing (7340),,,,,,,,,
@@ -6951,8 +6951,8 @@
 12640,13.8b,3,tasyāḥ,tad,PRON,Case=Gen|Gender=Fem|Number=Sing,,,"he f. she n. it, that, this",lexicon,,,,,,,,,,,
 12640,13.8b,4,puṣpadhūpāgnitarpaṇaiḥ,tarpaṇa,NOUN,Case=Ins|Gender=Neut|Number=Plur,puṣpa+dhūpa+agni+tarpaṇaiḥ,puṣpa+dhūpa+agni+tarpaṇa,"N. of a plant, iv, 5, 13 and 18",compound division,,,,,,,,,,,
 12650,13.9a,1,nirāhārau,nirāhāra,ADJ,Case=Nom|Gender=Masc|Number=Dual,,,"want of food, fasting",lexicon (ambiguous),,nirāhāra ADJ Case=Acc|Gender=Masc|Number=Dual (1),,,,,,,,,
-12650,13.9a,2,yatāhārau,āhāra,ADJ,Case=Nom|Gender=Masc|Number=Dual,yata+āhārau,yata+āhāra,,corrected by the project,,,,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,,,"nominative dual, as nirāhārau and samāhitau beside it",Claude
-12650,13.9a,3,tanmanaskau,manaska,ADJ,Case=Nom|Gender=Masc|Number=Dual,tat+manaskau,tad+manaska,dimin. of manas,corrected by the project,,,,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,tat+manaskau,tad+manaska,"tad-manaska, 'their minds on her'; the division tat+manas+kau cannot rebuild the letters",Claude
+12650,13.9a,2,yatāhārau,āhāra,ADJ,Case=Nom|Gender=Masc|Number=Dual,yata+āhārau,yata+āhāra,,corrected by the project,,,,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,,,"nominative dual, as nirāhārau and samāhitau beside it",project
+12650,13.9a,3,tanmanaskau,manaska,ADJ,Case=Nom|Gender=Masc|Number=Dual,tat+manaskau,tad+manaska,dimin. of manas,corrected by the project,,,,,,ADJ,Case=Nom|Gender=Masc|Number=Dual,tat+manaskau,tad+manaska,"tad-manaska, 'their minds on her'; the division tat+manas+kau cannot rebuild the letters",project
 12650,13.9a,4,samāhitau,samāhita,ADJ,Case=Nom|Gender=Masc|Number=Dual,,,"put or held together, joined, assembled, combined, united, ŚBr",lexicon (ambiguous),,samādhā VERB Case=Nom|Gender=Masc|Number=Dual|VerbForm=Part (7),,,,,,,,,
 12660,13.9b,1,dadatuḥ,dā,VERB,Tense=Past|Mood=Ind|Person=3|Number=Dual,,,to give; to offer to; to yield,lexicon,,,,,,,,,,,
 12660,13.9b,2,tau,tad,PRON,Case=Nom|Gender=Masc|Number=Dual,,,"he f. she n. it, that, this",lexicon (ambiguous),,tad PRON Case=Acc|Gender=Masc|Number=Dual (783),,,,,,,,,
