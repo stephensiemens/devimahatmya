@@ -75,16 +75,6 @@ ${hrow('lexicon', 'a single analysis in the corpus')}${hrow('lexicon (ambiguous)
 <li>Analyse the words at the long-metre seams as single words, and test those lines.</li>
 <li>Check the word analysis word by word. Each correction is recorded in a table and the analysis is rebuilt from it.</li>
 <li>Choose each meaning for its sense in this text.</li>
-</ul>
-
-<h2>7. Revisions</h2>
-<p>25 December 2026: first version. Later the same day:</p>
-<ul>
-<li>roman text as printed or with words divided;</li>
-<li>the long-metre seams set as in the established text;</li>
-<li>every line tested by the rules of sandhi;</li>
-<li>${n(S.corrected)} analyses corrected;</li>
-<li>a note on the verse numbering under each chapter heading, and the count of lines the public-domain editions print (2.2).</li>
 </ul>`;
 }
 function showAbout() {
