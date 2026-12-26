@@ -55,9 +55,11 @@
  "par_verb": 636,
  "par_noun_all": 4437,
  "par_verb_all": 716,
- "par_tables": 1516,
+ "par_tables": 1745,
  "senses_lemmas": 153,
  "senses_n": 164,
  "senses_devim": 11,
- "senses_markp": 153
+ "senses_markp": 153,
+ "par_part": 416,
+ "par_part_all": 522
 }

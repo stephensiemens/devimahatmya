@@ -9,7 +9,7 @@ table (word[11]) and to its cell (word[12]); word[13] = 2 marks that the printed
 A table is attached only when the printed form, as a word on its own (in pause), is what the generator gives for that
 cell: the word's dictionary form, gender (or root, tense, voice), case or person, and number as the analysis has them.
 Words that fail this (epic forms, uncertain analyses) get no table.
-Compound members, participles, absolutives and infinitives get none here.
+Compound members, absolutives and infinitives get none here.
 """
 import sys, os, json, re, collections
 from indic_transliteration import sanscript
@@ -166,13 +166,57 @@ def verb_table(w, L):
     return None
 
 
+def part_table(w, L):
+    """a participle: declined from the stem the grammar derives from its root (kta, śatṛ, śānac …), with its preverbs"""
+    g = w[5]
+    case, num, gender = g.get('case'), g.get('number'), g.get('gender')
+    if case not in CASES or num not in NUMS or gender not in LING: return None
+    f, lem = i2s(pausa(w[3])), i2s(L[0])
+    lem = SUPPLETIVE.get(lem, lem)
+    seen = set()
+    for e in kget(f):
+        if 'Subanta' not in type(e).__name__: continue
+        pe = e.pratipadika_entry
+        if 'Krdanta' not in type(pe).__name__: continue
+        if e.vibhakti != VIB[CASES.index(case)] or e.vacana != VAC[NUMS.index(num)]: continue
+        ct = pe.dhatu_entry.clean_text
+        base = next((x for x in ([lem] + ([lem[:-2] + 'i', lem[:-2]] if lem.endswith('ay') else [])) if x.endswith(ct)), None)
+        if not base: continue                     # (a causative is filed under its stem: nipātay, the grammar's ni + pāti)
+        rest, pre = base[:len(base) - len(ct)], []
+        while rest:                               # the preverbs, written before the root without sandhi (ni-han, sam-gam)
+            u = next((u for u in sorted(UPA, key=len, reverse=True) if rest.startswith(u)), None)
+            if not u: break
+            pre.append(u); rest = rest[len(u):]
+        if rest: continue
+        dh = pe.dhatu_entry.dhatu.with_prefixes(pre) if pre else pe.dhatu_entry.dhatu
+        key = (repr(dh), str(pe.krt))
+        if key in seen: continue
+        seen.add(key)
+        try:
+            p = Pratipadika.krdanta(dh, pe.krt)
+        except (Exception, BaseException) as ex:
+            if isinstance(ex, KeyboardInterrupt): raise
+            continue
+        lg = LING[gender]
+        if f not in forms(Pada.Subanta(p, lg, VIB[CASES.index(case)], VAC[NUMS.index(num)])): continue
+        def make(p=p, lg=lg, pe=pe):
+            cells = [[cellstr(forms(Pada.Subanta(p, lg, vb, vc))) for vc in VAC] for vb in VIB]
+            n = sorted(forms(Pada.Subanta(p, Linga.Napumsaka, Vibhakti.Prathama, Vacana.Eka)) or [''], key=lambda x: (not x.endswith('t'), x))[0]
+            return 'sup', dict(k='sup', stem=n[:-1] if n.endswith('am') else n, g=LNAME[lg], krt=str(pe.krt)), cells
+        tid = table_id(('krt',) + key + (LNAME[lg],), make)
+        return tid, CASES.index(case) * 3 + NUMS.index(num)
+    return None
+
+
 stat = collections.Counter()
 for w in W:
     w[11], w[12], w[13] = -1, -1, 0
     L = LM[w[4]]
     g = w[5]
-    if not w[3] or g.get('case') == 'Cpd' or g.get('verbform'): stat['skip'] += 1; continue
-    if g.get('person'):
+    if not w[3] or g.get('case') == 'Cpd' or (g.get('verbform') and g.get('verbform') != 'Part'): stat['skip'] += 1; continue
+    if g.get('verbform') == 'Part':
+        r = part_table(w, L); kind = 'participle'
+    elif g.get('person'):
         r = verb_table(w, L); kind = 'verb'
     elif g.get('case'):
         r = noun_table(w, L); kind = 'noun'
@@ -190,5 +234,6 @@ os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, f'dm-book1-v{V}.txt'), 'w', encoding='utf-8').write(HDR + json.dumps(B2, ensure_ascii=False, separators=(',', ':')))
 open(os.path.join(OUT, f'dm-book1-dict-v{V}.txt'), 'w', encoding='utf-8').write(HDR + json.dumps(D2, ensure_ascii=False, separators=(',', ':')))
 print(dict(stat), 'tables', len(TABLES))
-json.dump(dict(par_noun=stat['noun table'], par_verb=stat['verb table'], par_noun_all=stat['noun table'] + stat['noun none'],
+json.dump(dict(par_noun=stat['noun table'], par_verb=stat['verb table'], par_part=stat['participle table'],
+               par_part_all=stat['participle table'] + stat['participle none'], par_noun_all=stat['noun table'] + stat['noun none'],
                par_verb_all=stat['verb table'] + stat['verb none'], par_tables=len(TABLES)), open(os.path.join(OUT, 'par_stats.json'), 'w'))
