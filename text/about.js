@@ -67,10 +67,7 @@ ${hrow('lexicon', 'a single analysis in the corpus')}${hrow('lexicon (ambiguous)
 <h2>4. The translation</h2>
 <p>The translation is Pargiter's (1904), shown paragraph by paragraph after the verses it covers. It was made from the printed text of its day, so it may differ where the established text does. His footnote marks are kept; the footnotes are not shown.</p>
 
-<h2>5. Responsibility</h2>
-<p>Stephen Siemens directs the project and makes its editorial decisions. The transcriptions, comparisons, word analyses and this documentation were made by Claude, an AI model by Anthropic, working under his direction. They have not been checked by a scholar. Every decision is recorded with its basis in the project's archive, so that it can be verified against the printed editions.</p>
-
-<h2>6. Work in progress</h2>
+<h2>5. Work in progress</h2>
 <p>These steps are under way and will be added in later releases:</p>
 <ul>
 <li>analysing the words that run across two quarter-verses in the long metres as single words, and testing those lines;</li>
