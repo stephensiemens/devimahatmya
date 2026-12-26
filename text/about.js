@@ -21,7 +21,7 @@ function aboutHTML() {
 <li><b>Bombay</b>: <i>Mārkaṇḍeyapurāṇa</i>, Veṅkaṭeśvara Press, Bombay, 1889–90, chapters 78–90.</li>
 <li><b>Baroda</b>: <i>Mārkaṇḍeyapurāṇam</i>, critical edition by M. L. Wadekar, Oriental Institute, M. S. University of Baroda, Vadodara, 2011, volume II, chapters 76–88.</li>
 </ul>
-<p>Their texts are not reproduced here; they belong to their publishers.</p>
+<p>Their texts are not reproduced here.</p>
 <h3>1.2 Where the grammar, meanings and translation come from</h3>
 <ul>
 <li><b>Digital Corpus of Sanskrit</b>, by O. Hellwig, used under CC BY 4.0: about ${n(300000)} word forms already analysed in other texts.</li>
@@ -38,7 +38,7 @@ function aboutHTML() {
 <p>The text agrees closely with the nineteenth-century printings of the Mārkaṇḍeya Purāṇa: ${n(S.pd && S.pd.cal_or_bom)} of its ${n(S.pd && S.pd.lines)} lines of verse have the same words as the Calcutta or Bombay edition, and ${n(S.pd && S.pd.both)} as both. Where the editions differ in wording, it follows Gita Press, the edition most widely used for recitation. One misprint there is corrected: <i>udagrākhyo</i> at 2.40, as the other six read. No line is added or left out, and the speaker lines are given plainly.</p>
 <h3 id="doc-numbering">2.3 The numbering, and why it differs</h3>
 <p>The verse numbers follow no single edition: 578 verses in all. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, the grammar decides, so that a verse holds a complete sentence and never breaks one off in the middle. Gita Press, for example, prints 42 single-line verses, and about half of them split a sentence in two.</p>
-<p>As a result the numbers here match Gita Press's in 428 verses and differ in 150, and Baroda's run one ahead from 4.32, 8.55 and 11.23. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
+<p>As a result the numbers here match Gita Press's in 428 verses and differ in 150, and Baroda's run one ahead from 4.32, 8.56 and 11.23. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
 <p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; "Split sandhi" is what undoes the sandhi itself.</p>
 
