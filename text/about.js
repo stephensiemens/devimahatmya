@@ -26,7 +26,7 @@ function aboutHTML() {
 <ul>
 <li><b>Digital Corpus of Sanskrit</b>, by O. Hellwig, used under CC BY 4.0: about ${n(300000)} word forms already analysed in other texts.</li>
 <li><b>Sanskrit Heritage</b>, by G. Huet, INRIA: a morphological analyser, for forms the corpus lacks.</li>
-<li><b>Monier-Williams</b>, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899, from the Cologne Digital Sanskrit Dictionaries, used under CC BY-SA 4.0. The dictionary material on this site is shared under the same licence.</li>
+<li><b>Monier-Williams</b>, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899, from the Cologne Digital Sanskrit Dictionaries, Cologne University: digital edition © 2014 The Sanskrit Library and Thomas Malten, used under CC BY-NC-SA 3.0. The dictionary material on this site is shared under the same licence, for non-commercial use.</li>
 <li><b>vidyut</b>, by the Ambuda project, used under the MIT licence: a program that derives Sanskrit word forms by the rules of Pāṇini's grammar, for the declension and conjugation tables.</li>
 <li><b>Pargiter</b>, F. E., <i>The Mārkaṇḍeya Purāṇa, translated with notes</i>, Calcutta, 1904.</li>
 <li><b>Dutt</b>, M. N., <i>A Prose English Translation of Markandeya Puranam</i>, Calcutta, 1896, pp. 333–379.</li>

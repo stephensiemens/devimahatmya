@@ -516,7 +516,7 @@ ROOT.innerHTML = `
 <div class="about" hidden></div>
 <div class="search" hidden></div>
 <div class="credits" hidden>
-  <p>Text established by comparing seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams (Cologne Digital Sanskrit Dictionaries, CC BY-SA 4.0) · translations: F. E. Pargiter (1904), M. N. Dutt (1896), B. Hale Wortham (1885) · <a href="#about">Documentation</a></p>
+  <p>Text established by comparing seven printed editions · word analysis by machine, from the Digital Corpus of Sanskrit (CC BY 4.0) and the Sanskrit Heritage engine · meanings from Monier-Williams (Cologne Digital Sanskrit Dictionaries, CC BY-NC-SA 3.0) · translations: F. E. Pargiter (1904), M. N. Dutt (1896), B. Hale Wortham (1885) · <a href="#about">Documentation</a></p>
 </div>`;
 const $ = s => ROOT.querySelector(s);
 
