@@ -30,6 +30,7 @@ const CONFIG = Object.assign({
   sensesLabels: {
     mw: n => `In the Devī Māhātmya: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (Devīm.)`,
     mw2: n => `In the Mārkaṇḍeya Purāṇa: ${n === 1 ? 'the sense' : n + ' senses'} Monier-Williams cites from it (MārkP.), not always from these chapters` },
+  padaWrap: true,                    // a half-verse breaks between its quarter-lines on a narrow screen (reader 1.10.0)
   glossLabels: {                      // where the short meaning beside a word comes from (reader 1.7.0)
     m: ['Monier-Williams, sense in this text', 'The sense in Monier-Williams that fits this word in this text (not always its first)'],
     f: ['Monier-Williams', 'The first sense of the Monier-Williams entry that fits this word'],
@@ -202,6 +203,7 @@ h1.wp-block-post-title { display: none !important; }
 #rce .ln.f1, #rce .ln.f2 { background: #f6f2e8; border-radius: 4px; margin-left: -8px; padding-left: calc(1.1em + 8px); padding-right: 8px; width: fit-content; max-width: calc(100% + 8px); }
 #rce .verse.hit .ln { background: #eef4f1; border-radius: 4px; margin-left: -8px; padding-left: calc(1.1em + 8px); }
 #rce .iast .ln { font-size: 20px; }
+#rce .pd { display: inline-block; text-indent: 0; }
 #rce .w { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background-color .12s; }
 #rce .w:hover { background: var(--field); }
 #rce .w.sel { background: var(--green-soft); color: #1f4a3e; }
@@ -367,14 +369,15 @@ h1.wp-block-post-title { display: none !important; }
   #rce .text { padding: 16px 16px 70vh; }
   #rce .main.solo .text { padding-bottom: 60px; }
   #rce .bar { padding: 8px 12px; gap: 8px 12px; }
-  #rce .panel { display: none; position: fixed; left: 0; right: 0; bottom: 0; top: auto; max-height: 60vh; border-left: 0; border-top: 1px solid var(--rule);
+  #rce .panel { display: none; position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: 55vh; height: 55svh; max-height: none; overscroll-behavior: contain; border-left: 0; border-top: 1px solid var(--rule);
     border-radius: 16px 16px 0 0; background: #fff; z-index: 50; padding: 14px 18px 40px; box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
   #rce .panel.open { display: block; }
   #rce .close { display: block; position: sticky; top: 0; float: right; }
   #rce .verse { grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 10px; }
   #rce .snav { padding-left: 0; }
-  #rce .ln { font-size: 20px; }
+  #rce .ln { font-size: 20px; line-height: 1.5; margin-bottom: .35em; text-wrap: balance; overflow-wrap: break-word; }
   #rce .iast .ln { font-size: 17.5px; }
+  #rce .vn, #rce button.vn { padding-top: 5px; }
 }
 @media (max-width: 560px) {
   #rce .home { padding: 0 16px 10px; }
