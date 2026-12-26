@@ -8,6 +8,8 @@
 - the earlier relay folder `devimahatmya/` in `stephensiemens/ramayana` (branch `devimahatmya-v2`) is superseded.
 
 
+**Update, 25 Dec 19:20: v9 live.** v8 (Media 445) renamed "Sources" to "References" and calls the seven editions "compared", not "sources"; its 1.2 is "Where the grammar, meanings and translation come from". v9 reworded the sentence on self-containment.
+
 **Update, 25 Dec 19:17: v7 live** (Media 443, sha `1384e126…`, fallback v6). The text is now described plainly as "thirteen chapters of the Mārkaṇḍeya Purāṇa", at Stephen's request to keep the wording secular, not devotional. The Documentation now opens with one summary paragraph instead of the "In brief" list.
 
 **Update, 25 Dec 19:12: v6 live.**

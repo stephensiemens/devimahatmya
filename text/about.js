@@ -29,7 +29,7 @@ function aboutHTML() {
 <li><b>Monier-Williams</b>: M. Monier-Williams, <i>A Sanskrit–English Dictionary</i>, Oxford, 1899, in the digitization of the Cologne Digital Sanskrit Dictionaries (Cologne University, sanskrit-lexicon.uni-koeln.de), used under CC BY-SA 4.0. The dictionary material on this site is shared under the same licence.</li>
 <li><b>Pargiter</b>: F. E. Pargiter, <i>The Mārkaṇḍeya Purāṇa, translated with notes</i>, Calcutta, 1904. It is in the public domain.</li>
 </ul>
-<p>Everything shown is held on this site. The page asks no outside service for anything.</p>
+<p>All of this material is stored on this site, so the page works without relying on any outside service.</p>
 
 <h2>2. The text</h2>
 <h3>2.1 Transcription and comparison</h3>
