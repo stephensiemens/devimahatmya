@@ -417,7 +417,7 @@ ROOT.innerHTML = `
     <h1 lang="sa">देवीमाहात्म्यम्</h1>
     <p class="sub">Devī Māhātmya</p>
     <hr>
-    <p class="lede">The Devī Māhātmya, thirteen chapters of the Sanskrit Mārkaṇḍeya Purāṇa, in a text established by comparing seven printed editions. Click any word for its meaning and grammar, search the whole text, or print vocabulary lists for any passage.</p>
+    <p class="lede">The Devī Māhātmya is thirteen chapters of the Mārkaṇḍeya Purāṇa, here in a text established by comparing seven printed editions. Click any word for its meaning and grammar, search the whole text, or print vocabulary lists for any passage.</p>
     <form class="goto" role="search"><input type="text" class="gq" placeholder="${FEAT.search ? 'A verse (5.12) or a word' : 'Go to a verse, e.g. 5.12'}" aria-label="${FEAT.search ? 'Go to a verse (chapter.verse), or search the text for a word' : 'Go to a verse: chapter, verse'}"><button class="btn" type="submit">Go</button></form>
     <p class="resume" hidden><a href="#"></a></p>
   </header>
@@ -426,8 +426,8 @@ ROOT.innerHTML = `
   </section>
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
-    <p>This text was established by cross-checking seven printed editions line by line, from the popular Durgāsaptaśatī printings to the critical edition of the Mārkaṇḍeya Purāṇa (Baroda, 2011); wherever one or two editions stood apart, the printed page was checked again. It agrees closely with the nineteenth-century printings of the Mārkaṇḍeya Purāṇa: 1,204 of its 1,226 lines of verse have the same words as the Calcutta (1862) or Bombay (1889–90) edition. The verse numbering is the project's own, 578 verses. The editions group some lines differently (Gita Press prints 42 verses of a single line, about half of which cut a sentence in two); here the grammar of the Sanskrit decides, so that a verse does not break off a sentence that runs on into the next. Our numbers therefore differ from Gita Press's in 150 verses (<a href="#about-numbering">why</a>). The text is shown in Devanāgarī and in roman letters.</p>
-    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's (1904).</p>
+    <p>This text was established by comparing seven printed editions line by line, from the popular Durgāsaptaśatī printings to the Baroda critical edition of the Mārkaṇḍeya Purāṇa, going back to the printed page wherever they disagreed. It agrees closely with the nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in the Calcutta or Bombay edition. The verse numbers are our own; where the editions group lines differently, the grammar decides, so that each verse holds a complete sentence. <a href="#about-numbering">Why our numbering differs</a>.</p>
+    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and are being checked; words in <span class="uncx">grey</span> are the least certain. The English translation is F. E. Pargiter's, from 1904.</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
 </div>
