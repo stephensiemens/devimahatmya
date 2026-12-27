@@ -477,7 +477,7 @@ ROOT.innerHTML = `
     <button class="tgl trT" aria-pressed="false" title="Show an English translation after the verses it covers">Translation</button>
     <select class="trsel" aria-label="Which translation" title="Pargiter (1904), Dutt (1896) or Wortham (1885)" hidden></select>
     <div class="tabs" role="group" aria-label="Script: Devanāgarī or roman letters"><button data-sc="dev" lang="sa" title="Show the text in Devanāgarī">अ</button><button data-sc="iast" title="Show the text in roman letters (IAST)">a</button></div>
-    <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to undo the sandhi itself, choose Sandhi: Split.">Word spacing</button></div>
+    <div class="tabs spT" role="group" aria-label="Spacing of the roman text" hidden><button data-sp="print" title="Spaced exactly like the Devanāgarī: words joined by sandhi stay joined (kathyate'ṣṭamaḥ)">Devanāgarī spacing</button><button data-sp="div" title="A space between every word that the sandhi lets stand apart (kathyate 'ṣṭamaḥ). The letters are unchanged; to split the sandhi itself, choose Sandhi: Split.">Word spacing</button></div>
   </div>
   <p class="qmsg" hidden></p>
   <div class="printui" aria-label="Vocabulary lists">

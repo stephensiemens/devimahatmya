@@ -6,7 +6,7 @@ function aboutHTML() {
 <h1>Documentation</h1>
 <p class="sub">Outlined below is the process behind the Sanskrit text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
 
-<p class="lead">The project on this webpage, stephensiemens.com/devimahatmya, contains the Sanskrit text of the Devī Māhātmya, built out of a comparison of seven printed editions, with the sandhi undone and every word parsed and linked to its entry in Monier-Williams.</p>
+<p class="lead">The project on this webpage, stephensiemens.com/devimahatmya, contains the Sanskrit text of the Devī Māhātmya, built out of a comparison of seven printed editions, with the sandhi split and every word parsed and linked to its entry in Monier-Williams.</p>
 
 <h2>1. References</h2>
 <h3>1.1 Editions compared</h3>
@@ -39,11 +39,11 @@ function aboutHTML() {
 <h3 id="doc-numbering">2.3 The numbering</h3>
 <p>The verse numbers follow no single edition. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, sense and grammatical agreement decide. There are 578 verses; the numbers match Gita Press's in 428 and differ in 150. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
-<p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; Sandhi: Split is what undoes the sandhi itself.</p>
+<p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; to split the sandhi itself, choose Sandhi: Split.</p>
 
 <h2>3. The words</h2>
 <p>Every word was analysed by computer, and the analysis was then corrected line by line. Corrected words are marked in the word's panel.</p>
-<h3>3.1 Undoing sandhi</h3>
+<h3>3.1 Splitting sandhi</h3>
 <p>Written Sanskrit runs its words together as they are spoken: <i>tat</i> and <i>utpattim</i> are printed <i>tad utpattiṃ</i>, and <i>ca</i> and <i>api</i> become <i>cāpi</i>. These joins follow fixed rules, such as <i>a</i> + <i>a</i> giving <i>ā</i>.</p>
 <p>The analysis applies the rules in reverse. It tries every way the printed letters could have come from separate words and keeps only splits whose pieces are attested words, preferring the most common reading and the one that fits its neighbours. It then rejoins the pieces by the same rules and accepts a split only if that gives back the printed letters exactly. Sandhi: Split shows the result under each line, each word in the form it has before a pause (<i>punaḥ</i>, not <i>punar</i>).</p>
 <h3>3.2 Identifying each word</h3>
