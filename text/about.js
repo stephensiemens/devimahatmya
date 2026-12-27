@@ -6,7 +6,7 @@ function aboutHTML() {
 <h1>Documentation</h1>
 <p class="sub">Outlined below is the process behind the Sanskrit text of the Devī Māhātmya, thirteen chapters from the Mārkaṇḍeya Purāṇa, and its word analysis. Last updated ${S.date || ''}.</p>
 
-<p class="lead">The project on this webpage, stephensiemens.com/devimahatmya, contains the Sanskrit text of the Devī Māhātmya, built from a comparison of seven printed editions, with the sandhi undone and every word parsed and linked to its entry in Monier-Williams.</p>
+<p class="lead">The project on this webpage, stephensiemens.com/devimahatmya, contains the Sanskrit text of the Devī Māhātmya, built out of a comparison of seven printed editions, with the sandhi undone and every word parsed and linked to its entry in Monier-Williams.</p>
 
 <h2>1. References</h2>
 <h3>1.1 Editions compared</h3>
