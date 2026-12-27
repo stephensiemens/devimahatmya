@@ -37,7 +37,7 @@ function aboutHTML() {
 <h3>2.2 The wording</h3>
 <p>The text agrees closely with the nineteenth-century printings of the Mārkaṇḍeya Purāṇa: ${n(S.pd && S.pd.cal_or_bom)} of its ${n(S.pd && S.pd.lines)} lines of verse have the same words as the Calcutta or Bombay edition. Where the editions differ in wording, it follows Gita Press, the edition most widely used for recitation, line for line. The one exception is 2.40, where it reads <i>udagrākhyo</i> with the other six editions. Every line is also the wording of at least one other edition. The speaker lines are given plainly.</p>
 <h3 id="doc-numbering">2.3 The numbering</h3>
-<p>The verse numbers follow no single edition. A verse is usually two half-lines, or four quarter-lines in the longer metres. Where the editions group an odd number of lines differently, sense and grammatical agreement decide. There are 578 verses; the numbers match Gita Press's in 428 and differ in 150. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
+<p>The verse numbers follow no single edition. A verse is usually two lines; in the longer metres each of the two is printed over two lines. Where the editions group an odd number of lines differently, sense and grammatical agreement decide. There are 578 verses; the numbers match Gita Press's in 428 and differ in 150. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
 <p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; to split the sandhi itself, choose Sandhi: Split.</p>
 
