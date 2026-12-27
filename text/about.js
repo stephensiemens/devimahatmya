@@ -42,27 +42,28 @@ function aboutHTML() {
 <p>The roman transliteration can be arranged to follow the Devanāgarī's spacing, or to place a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; to split the sandhi itself, choose Sandhi: Split.</p>
 
 <h2>3. The words</h2>
-<p>Every word was analysed by computer, and the analysis was then corrected line by line. Corrected words are marked in the word's panel.</p>
+<p>A computer program first separated the words of each line, identified each one, and attached its grammar and meaning. The result was then corrected line by line. A corrected word is marked as such in the panel that opens when it is clicked.</p>
 <h3>3.1 Splitting sandhi</h3>
-<p>Written Sanskrit runs its words together as they are spoken: <i>tat</i> and <i>utpattim</i> are printed <i>tad utpattiṃ</i>, and <i>ca</i> and <i>api</i> become <i>cāpi</i>. These joins follow fixed rules, such as <i>a</i> + <i>a</i> giving <i>ā</i>.</p>
-<p>The analysis applies the rules in reverse. It tries every way the printed letters could have come from separate words and keeps only splits whose pieces are attested words, preferring the most common reading and the one that fits its neighbours. It then rejoins the pieces by the same rules and accepts a split only if that gives back the printed letters exactly. Sandhi: Split shows the result under each line, each word in the form it has before a pause (<i>punaḥ</i>, not <i>punar</i>).</p>
+<p>In written Sanskrit, neighbouring words are joined as they are in speech: <i>tat</i> and <i>utpattim</i> are printed <i>tad utpattiṃ</i>, and <i>ca</i> and <i>api</i> become <i>cāpi</i>. The joins follow fixed rules, such as <i>a</i> + <i>a</i> becoming <i>ā</i>.</p>
+<p>To separate the words, the program applies these rules in reverse. For each line it works out the ways in which the printed letters can be divided into words, and keeps a division only if every piece is a word found in other Sanskrit texts. Where more than one division is possible, it prefers the more common words. Each division is then tested: its words, joined again by the same rules, must give back the printed letters exactly.</p>
+<p>Sandhi: Split shows the separated words under each line, each in the form it has when it stands alone (<i>punaḥ</i>, not <i>punar</i>).</p>
 <h3>3.2 Identifying each word</h3>
-<p>The program looks up the whole form in the Digital Corpus of Sanskrit, which lists forms already analysed in other texts with their dictionary form and grammar: <i>uvāca</i>, for instance, is the perfect of <i>vac</i>, third person singular. When a form can be read more than one way, the most common reading is taken unless a neighbouring word it agrees with points elsewhere, and the word's panel shows the alternatives.</p>
-<p>Forms the corpus lacks went to the Sanskrit Heritage analyser, which generates word forms from the rules of Pāṇini's grammar. Compounds are split into parts that are themselves attested words.</p>
+<p>Each separated word is then looked up in the Digital Corpus of Sanskrit. For every word form in the texts it covers, the corpus records the dictionary form and the grammar: <i>uvāca</i>, for instance, is the perfect of <i>vac</i>, third person singular. A form that can be analysed in more than one way is given its most common analysis, unless its agreement with a neighbouring word shows that another is right. The other possibilities are listed in the word's panel.</p>
+<p>Forms not in the corpus were analysed by the Sanskrit Heritage analyser, which derives word forms from the rules of Pāṇini's grammar. Compounds are divided into their member words.</p>
 <h3>3.3 Meanings</h3>
-<p>The meanings are Monier-Williams's. The short meaning beside a word is the first sense of its entry that fits its part of speech, or, for ${n(S.senses_chosen)} words whose first sense does not fit this text (<i>niśumbha</i> is first ‘killing’, <i>muni</i> ‘impulse’), the sense that does. The entry opens below it, and a long entry can be read in full. Where Monier-Williams has no entry, or none that fits, the gloss from the Digital Corpus of Sanskrit is shown.</p>
-<p>Where Monier-Williams cites a sense from the Devī Māhātmya (Devīm.) or from the Mārkaṇḍeya Purāṇa (MārkP.), the word's panel lists it.</p>
+<p>The meanings come from Monier-Williams's dictionary. Beside each word is a short meaning: the first sense its entry gives for that part of speech. For ${n(S.senses_chosen)} words the first sense is not the one meant in this text, and the sense that is meant is shown instead: <i>muni</i>, for example, is first ‘impulse, eagerness’ and here ‘a saint, sage, seer’. The dictionary entry follows the short meaning; a long entry is shortened and can be opened in full. Where Monier-Williams has no suitable entry, the meaning given in the Digital Corpus of Sanskrit is shown.</p>
+<p>Where Monier-Williams cites a sense from the Devī Māhātmya (Devīm.) or from the Mārkaṇḍeya Purāṇa (MārkP.), the word's panel lists that sense.</p>
 <h3>3.4 Tables</h3>
-<p>The word's panel shows its declension or conjugation, generated by vidyut from the dictionary form and the grammar found. Forms of the epic language that Pāṇini's grammar does not generate have no table.</p>
+<p>The word's panel also gives its declension or conjugation table, generated by the program vidyut from the dictionary form. Some forms of epic Sanskrit fall outside the rules of Pāṇini's grammar, which vidyut follows, and those words have no table.</p>
 
 <h2>4. The translations</h2>
-<p>Three English translations can be shown after the verses each paragraph covers; the menu beside the Translation button chooses one.</p>
+<p>Three English translations are available. The Translation button shows one of them, each paragraph beneath the verses it translates; the menu beside the button selects which.</p>
 <ul>
-<li><b>Pargiter</b> (1904) translates in paragraphs of several verses. His footnote marks are kept, but not the notes themselves.</li>
-<li><b>Dutt</b> (1896) gives roughly a paragraph to each verse.</li>
-<li><b>Wortham</b> (1885) numbers his verses as the Calcutta edition does, so lines that edition lacks have no paragraph of his.</li>
+<li><b>Pargiter</b> (1904) translates several verses to a paragraph. His footnote numbers remain in the text, in square brackets; the notes themselves are not included.</li>
+<li><b>Dutt</b> (1896) gives roughly one paragraph to each verse.</li>
+<li><b>Wortham</b> (1885) follows the verse numbering of the Calcutta edition, so lines that are not in that edition have no translation by him.</li>
 </ul>
-<p>Dutt's and Wortham's notes follow their paragraphs.</p>`;
+<p>Dutt's and Wortham's own notes are placed after the paragraphs they belong to.</p>`;
 }
 function showAbout() {
   $('.home').hidden = true; $('.bookview').hidden = true; $('.search').hidden = true;
