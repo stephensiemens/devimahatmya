@@ -33,7 +33,7 @@ function aboutHTML() {
 
 <h2>2. The text</h2>
 <h3>2.1 Transcription and comparison</h3>
-<p>Each edition was typed exactly as printed, misprints included. The seven were then lined up line by line, and wherever one or two disagreed with the rest, the printed page was checked again.</p>
+<p>Each edition was typed exactly as printed, misprints included. The seven were then compared line by line. Wherever one or two disagreed with the rest, their transcription was checked against the book, to confirm that the difference is in the book and not a typing mistake.</p>
 <h3>2.2 The wording</h3>
 <p>The text agrees closely with the nineteenth-century printings of the Mārkaṇḍeya Purāṇa: ${n(S.pd && S.pd.cal_or_bom)} of its ${n(S.pd && S.pd.lines)} lines of verse have the same words as the Calcutta or Bombay edition. Where the editions differ in wording, it follows Gita Press, the edition most widely used for recitation, line for line. One misprint there is corrected: <i>udagrākhyo</i> at 2.40, as the other six read. The speaker lines are given plainly.</p>
 <h3 id="doc-numbering">2.3 The numbering</h3>
