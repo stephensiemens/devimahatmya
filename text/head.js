@@ -459,7 +459,7 @@ ROOT.innerHTML = `
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
     <p>The text for this project was established by comparing seven printed editions: four of the Devī Māhātmya on its own, the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90, and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. The verses are divided and numbered by sense and grammar, following no single edition.</p>
-    <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and corrected line by line. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
+    <p>Clicking a word shows its dictionary form, grammar and Monier-Williams entry. The grammar and meanings were found automatically and corrected line by line. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
 </div>
