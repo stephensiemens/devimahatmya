@@ -22,7 +22,7 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 // Everything that names this text is in BOOKS above, the CONFIG below and the page text further down. A page can switch a feature off,
 // or change a setting, before the app loads:  window.RCE_CONFIG = { features: { search: false } }
 const CONFIG = Object.assign({
-  chapterNote: 'The verse numbering follows the grammar where the editions group the lines differently. <a href="#about-numbering">Why</a>',
+  chapterNote: 'The verse numbers follow no single edition. <a href="#about-numbering">Why</a>',
   short: 'Devī Māhātmya',            // the text's name in running prose
   part: 'chapter', parts: 'chapters', // what its major divisions are called
   splitHint: () => `<b>Sandhi split.</b> Under each line stand its words one by one, each in the form it has on its own, before a pause (<span lang="sa">${st.script === 'dev' ? 'ततः, पुनः, कश्चित्' : 'tataḥ, punaḥ, kaścit'}</span>). The parts of a compound are joined by hyphens. Click any word for its grammar and meaning; choose <b>Merged</b> to see only the lines.`,
@@ -458,7 +458,7 @@ ROOT.innerHTML = `
   </section>
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
-    <p>The text for this project was established by comparing seven printed editions: four of the Devī Māhātmya on its own, the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90, and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. Where the editions divide the verses differently, this text follows the grammar, so that each verse holds a complete sentence.</p>
+    <p>The text for this project was established by comparing seven printed editions: four of the Devī Māhātmya on its own, the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90, and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. The verses are divided and numbered by sense and grammar, following no single edition.</p>
     <p>Every word has its dictionary form, grammar and Monier-Williams entry a click away. The grammar and meanings were found automatically and corrected line by line. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
