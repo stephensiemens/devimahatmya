@@ -19,7 +19,7 @@ function aboutHTML() {
 <li><b>Bombay</b>: <i>Mārkaṇḍeyapurāṇa</i>, Veṅkaṭeśvara Press, Bombay, 1889–90, chapters 78–90.</li>
 <li><b>Baroda</b>: <i>Mārkaṇḍeyapurāṇam</i>, critical edition by M. L. Wadekar, Oriental Institute, M. S. University of Baroda, Vadodara, 2011, volume II, chapters 76–88.</li>
 </ul>
-<h3>1.2 Where the grammar, meanings and translation come from</h3>
+<h3>1.2 Sources for the grammar, word meanings and translations</h3>
 <ul>
 <li><b>Digital Corpus of Sanskrit</b>, by O. Hellwig, used under CC BY 4.0: about ${n(300000)} word forms already analysed in other texts.</li>
 <li><b>Sanskrit Heritage</b>, by G. Huet, INRIA: a morphological analyser, for forms the corpus lacks.</li>
