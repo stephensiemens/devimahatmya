@@ -39,7 +39,7 @@ function aboutHTML() {
 <h3 id="doc-numbering">2.3 The numbering</h3>
 <p>The verse numbers follow no single edition. A verse is usually two lines; in the longer metres each of the two is printed over two lines. In this text the lines are grouped into verses by grammatical agreement, by sense and by metre: words that agree, and ideas that belong together, stay within one verse wherever that can be determined. There are 578 verses. A reference such as 5.12 on this site means chapter 5, verse 12 in this numbering.</p>
 <h3>2.4 Spacing</h3>
-<p>The roman text can follow the Devanāgarī's spacing, or put a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; to split the sandhi itself, choose Sandhi: Split.</p>
+<p>The roman transliteration can be arranged to follow the Devanāgarī's spacing, or to place a space between every word that the sandhi lets stand apart, as in <i>kathyate 'ṣṭamaḥ</i>. Either way the letters are the same; to split the sandhi itself, choose Sandhi: Split.</p>
 
 <h2>3. The words</h2>
 <p>Every word was analysed by computer, and the analysis was then corrected line by line. Corrected words are marked in the word's panel.</p>
