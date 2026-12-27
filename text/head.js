@@ -442,7 +442,7 @@ const chapRow = c => `<li><a class="kanda live" href="${href(c)}">
 const caritaBlock = k => `<li class="carita"><div class="cth"><span lang="sa">${CARITA[k][1]}</span> ${CARITA[k][0]} <span class="note">· ${CARITA[k][2]}</span></div>
   <ol class="kandas">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].filter(c => CHAP[c][3] === k).map(chapRow).join('')}</ol></li>`;
 
-const HINT = '<p class="hint" style="font-size:16px;color:var(--ink)">Click any word to see its meaning and grammar.</p><p class="hint" style="margin-top:10px">Click a verse number for all of its words.</p><p class="hint" style="margin-top:10px">The grammar and meanings were found automatically and corrected line by line.</p>';
+const HINT = '<p class="hint" style="font-size:16px;color:var(--ink)">Click any word to see its meaning and grammar.</p><p class="hint" style="margin-top:10px">Click a verse number for all of its words.</p><p class="hint" style="margin-top:10px">Each word was analysed by computer, and the analysis was then corrected line by line.</p>';
 ROOT.innerHTML = `
 <div class="home" hidden>
   <header class="hero">
@@ -459,7 +459,7 @@ ROOT.innerHTML = `
   <section class="sec edition" aria-labelledby="rce-ed">
     <h2 id="rce-ed">About this text</h2>
     <p>The text for this project was established by comparing seven printed editions: four of the Devī Māhātmya on its own, the Mārkaṇḍeya Purāṇa as printed at Calcutta in 1862 and at Bombay in 1889–90, and the Baroda critical edition of 2011. It agrees closely with the two nineteenth-century printings: 1,204 of its 1,226 lines of verse read as in Calcutta or Bombay. The verses are divided and numbered by sense and grammar, following no single edition.</p>
-    <p>Clicking a word shows its dictionary form, grammar and Monier-Williams entry. The grammar and meanings were found automatically and corrected line by line. The English translations are F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
+    <p>Clicking a word shows its dictionary form, grammar and Monier-Williams entry. Each word was analysed by computer, and the analysis was then corrected line by line. Three English translations are available: F. E. Pargiter's (1904), M. N. Dutt's (1896) and B. Hale Wortham's (1885).</p>
     <p class="more"><a href="#about">Documentation ›</a></p>
   </section>
 </div>
